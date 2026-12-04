@@ -1,0 +1,80 @@
+import 'package:flutter/material.dart';
+import 'package:world_quest/core/theme/app_colors.dart';
+import 'package:world_quest/core/theme/app_theme.dart';
+import 'package:google_fonts/google_fonts.dart';
+
+class Stats extends StatelessWidget {
+  const Stats({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+
+    return Row(
+      children: [
+        Expanded(
+          child: _statCard(
+            value: '7',
+            label: 'Quests done',
+            textTheme: textTheme,
+          ),
+        ),
+
+        const SizedBox(width: AppTheme.space4),
+
+        Expanded(
+          child: _statCard(
+            value: '120',
+            label: 'Total points',
+            textTheme: textTheme,
+          ),
+        ),
+
+        const SizedBox(width: AppTheme.space4),
+        Expanded(
+          child: _statCard(
+            value: '3',
+            label: 'cards owend',
+            textTheme: textTheme,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _statCard({
+    required String value,
+    required String label,
+    required TextTheme textTheme,
+  }) {
+    return Container(
+      padding: EdgeInsets.only(top: 0, bottom: 12, left: 5, right: 5),
+      decoration: BoxDecoration(
+        color: AppColors.champagne,
+        borderRadius: BorderRadius.circular(AppTheme.radiusSmall),
+      ),
+      child: Column(
+        children: [
+          Text(
+            value,
+            style: GoogleFonts.cormorantGaramond(
+              fontSize: 28,
+              color: AppColors.mulberry,
+              fontWeight: FontWeight.w500,
+            ),
+          ),
+          const SizedBox(height: AppTheme.space4),
+          Text(
+            label,
+            textAlign: TextAlign.center,
+            style: GoogleFonts.aBeeZee(
+              fontSize: 11,
+              fontWeight: FontWeight.w300,
+              color: AppColors.mutedPlum,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
