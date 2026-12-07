@@ -61,13 +61,18 @@ class FeaturedQuestCard extends StatelessWidget {
                   Text('+10 pts', style: _style(13, true)),
                 ],
               ),
-              Row(
-                children: [
-                  Expanded(
-                    child: Text('Discover this quest', style: _style(14, true)),
+
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: IconButton(
+                  onPressed: () {},
+                  icon: const Icon(
+                    Icons.location_on,
+                    color: AppColors.mulberry,
                   ),
-                  const Icon(Icons.chevron_right, color: AppColors.mulberry),
-                ],
+                ),
+
+                title: Text('Discover this quest', style: _style(14, true)),
               ),
             ],
           ),
