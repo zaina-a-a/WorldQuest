@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:world_quest/core/theme/app_colors.dart';
 import 'package:world_quest/core/theme/app_theme.dart';
+import 'package:world_quest/features/quests/screens/quest_screen.dart';
 
 class FeaturedQuestCard extends StatelessWidget {
   const FeaturedQuestCard({super.key});
@@ -62,17 +63,19 @@ class FeaturedQuestCard extends StatelessWidget {
                 ],
               ),
 
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                leading: IconButton(
-                  onPressed: () {},
-                  icon: const Icon(
+              Builder(
+                builder: (context) => ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => const QuestScreen()),
+                  ),
+                  leading: const Icon(
                     Icons.location_on,
                     color: AppColors.mulberry,
                   ),
+                  title: Text('Discover this quest', style: _style(14, true)),
                 ),
-
-                title: Text('Discover this quest', style: _style(14, true)),
               ),
             ],
           ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:world_quest/features/home/screens/home_screen.dart';
 import 'package:world_quest/features/profile/screens/profile_screen.dart';
 
 import 'quest_info_cards.dart';
@@ -29,7 +30,7 @@ class QuestCard extends StatelessWidget {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => const MainProfile(),
+                        builder: (context) => const HomeScreen(),
                       ),
                     );
                   },
