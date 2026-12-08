@@ -23,7 +23,7 @@ class FeaturedQuestCard extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Image.asset(
-          'assets/images/campus_illustration.png',
+          'assets/images/QuestPic.png',
           height: 135,
           width: double.infinity,
           fit: BoxFit.cover,

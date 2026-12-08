@@ -86,10 +86,13 @@ class _MapScreenState extends State<MapScreen> {
     return [
       ClipRRect(
         borderRadius: BorderRadius.circular(20),
-        child: CampusMap(
-          quests: quests,
-          selected: selected,
-          onSelect: (i) => setState(() => selected = i),
+        child: SizedBox(
+          height: 320,
+          child: CampusMap(
+            quests: quests,
+            selected: selected,
+            onSelect: (i) => setState(() => selected = i),
+          ),
         ),
       ),
       Wrap(

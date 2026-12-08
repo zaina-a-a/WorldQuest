@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_map/flutter_map.dart';
+import 'package:latlong2/latlong.dart';
 import 'package:world_quest/core/theme/app_colors.dart';
 import 'package:world_quest/features/map/data/map_quests.dart';
 
@@ -14,47 +16,39 @@ class CampusMap extends StatelessWidget {
   final int selected;
   final ValueChanged<int> onSelect;
 
-  // image width / image height
-  static const double imageRatio = 1.4;
-
   @override
   Widget build(BuildContext context) {
-    return InteractiveViewer(
-      minScale: 1,
-      maxScale: 4,
-      child: AspectRatio(
-        aspectRatio: imageRatio,
-        child: LayoutBuilder(
-          builder: (context, box) {
-            return GestureDetector(
-              // DEBUG: tap the map to print a pin position, then delete this
-              onTapUp: (d) => debugPrint(
-                '${(d.localPosition.dx / box.maxWidth).toStringAsFixed(2)}, '
-                '${(d.localPosition.dy / box.maxHeight).toStringAsFixed(2)}',
-              ),
-              child: Stack(
-                children: [
-                  Image.asset(
-                    'assets/images/campus_map.png',
-                    width: box.maxWidth,
-                    height: box.maxHeight,
-                    fit: BoxFit.fill,
-                  ),
-                  for (var i = 0; i < quests.length; i++)
-                    Positioned(
-                      left: quests[i].x * box.maxWidth - 18,
-                      top: quests[i].y * box.maxHeight - 18,
-                      child: GestureDetector(
-                        onTap: () => onSelect(i),
-                        child: _pin(quests[i].status, i == selected),
-                      ),
-                    ),
-                ],
-              ),
-            );
-          },
-        ),
+    return FlutterMap(
+      options: MapOptions(
+        initialCenter: const LatLng(32.0142, 35.8722), // approximate
+        initialZoom: 16,
+        // DEBUG: tap the map to print a pin position, then delete this
+        onTap: (tapPosition, point) =>
+            debugPrint('${point.latitude}, ${point.longitude}'),
       ),
+      children: [
+        TileLayer(
+          urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+          userAgentPackageName: 'com.example.world_quest', // your app id
+        ),
+        MarkerLayer(
+          markers: [
+            for (var i = 0; i < quests.length; i++)
+              Marker(
+                point: LatLng(quests[i].lat, quests[i].lng),
+                width: 36,
+                height: 36,
+                child: GestureDetector(
+                  onTap: () => onSelect(i),
+                  child: _pin(quests[i].status, i == selected),
+                ),
+              ),
+          ],
+        ),
+        const RichAttributionWidget(
+          attributions: [TextSourceAttribution('OpenStreetMap contributors')],
+        ),
+      ],
     );
   }
 
@@ -66,8 +60,6 @@ class CampusMap extends StatelessWidget {
     };
 
     return Container(
-      width: 36,
-      height: 36,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         color: isSelected ? AppColors.mulberry : AppColors.ivory,

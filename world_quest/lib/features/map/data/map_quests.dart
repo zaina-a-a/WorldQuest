@@ -12,7 +12,8 @@ class MapQuest {
   final QuestStatus status;
   final double x; // 0 to 1, left to right on the map
   final double y; // 0 to 1, top to bottom on the map
-
+  final double lat;
+  final double lng;
   const MapQuest({
     required this.category,
     required this.title,
@@ -25,6 +26,8 @@ class MapQuest {
     required this.status,
     required this.x,
     required this.y,
+    required this.lat,
+    required this.lng,
   });
 }
 
@@ -42,6 +45,10 @@ class MapQuests {
       status: QuestStatus.available,
       x: 0.45,
       y: 0.30,
+      lat: 32.0145,
+      lng: 35.8715, // Campus Compass
+      // Green Spotter
+      // The Campus Trail
     ),
     MapQuest(
       category: 'Interest · Nature',
@@ -55,6 +62,8 @@ class MapQuests {
       status: QuestStatus.available,
       x: 0.25,
       y: 0.55,
+      lat: 32.0138,
+      lng: 35.8700,
     ),
     MapQuest(
       category: 'General',
@@ -68,6 +77,8 @@ class MapQuests {
       status: QuestStatus.outOfRange,
       x: 0.70,
       y: 0.60,
+      lat: 32.0150,
+      lng: 35.8735,
     ),
   ];
 }
