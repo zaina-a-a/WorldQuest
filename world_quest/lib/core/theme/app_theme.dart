@@ -47,7 +47,7 @@ class AppTheme {
   );
 
   // TYPOGRAPHY
-  static TextStyle get handwrittenAccent => GoogleFonts.jimNightshade(
+  static TextStyle get handwrittenAccent => GoogleFonts.courgette(
     fontSize: 34,
     fontWeight: FontWeight.w600,
     color: AppColors.mulberry,

@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:world_quest/core/data/user_data.dart';
 import 'package:world_quest/core/theme/app_colors.dart';
 import 'package:world_quest/core/theme/app_theme.dart';
+
+import '../../profile/widgets/profile_avatar.dart';
 
 class HomeHeader extends StatelessWidget {
   const HomeHeader({super.key});
@@ -25,30 +28,15 @@ class HomeHeader extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    'Hello, Zozey ✧',
-                    style: GoogleFonts.caveat(
-                      fontSize: 34,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.mulberry,
-                    ),
+                    UserInfo.profileName.isNotEmpty
+                        ? UserInfo.profileName
+                        : UserInfo.userName,
+                    style: AppTheme.handwrittenAccent.copyWith(fontSize: 34),
                   ),
                 ],
               ),
             ),
-            CircleAvatar(
-              radius: 28,
-              backgroundColor: AppColors.ivory,
-              child: ClipOval(
-                child: Image.asset(
-                  'assets/images/avatar_fox.png',
-                  width: 52,
-                  height: 52,
-                  fit: BoxFit.cover,
-                  errorBuilder: (_, _, _) =>
-                      const Icon(Icons.person, color: AppColors.mulberry),
-                ),
-              ),
-            ),
+            const ProfileAvatar(size: 60, borderWidth: 2, padding: 4),
           ],
         ),
         const SizedBox(height: 20),

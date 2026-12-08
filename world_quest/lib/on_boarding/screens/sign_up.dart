@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:world_quest/core/theme/app_colors.dart';
+import 'package:world_quest/core/data/user_data.dart';
 import 'package:world_quest/core/widgets/gradient_background.dart';
 import 'package:world_quest/on_boarding/screens/sign_in.dart';
 import 'package:world_quest/features/profile/screens/profile_screen.dart';
@@ -74,19 +75,18 @@ Widget inputConfirmPass() {
 
 // SHOW ERROR SNACKBAR
 void showError(String message) {
-  messengerKey.currentState?.showSnackBar(
-    SnackBar(
-      content: Text(message),
-      backgroundColor: Colors.red,
-      duration: const Duration(seconds: 3),
-    ),
-  );
+  messengerKey.currentState
+    ?..clearSnackBars()
+    ..showSnackBar(
+      SnackBar(
+        content: Text(message),
+        backgroundColor: AppColors.mulberry,
+        duration: const Duration(seconds: 3),
+      ),
+    );
 }
 
 // MAIN
-void main() {
-  runApp(const SignUp());
-}
 
 class SignUp extends StatelessWidget {
   const SignUp({super.key});
@@ -94,6 +94,7 @@ class SignUp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      scaffoldMessengerKey: messengerKey, // add this
       theme: AppTheme.lightTheme,
       home: Scaffold(
         body: GradientBackground(
@@ -165,7 +166,8 @@ class SignUp extends StatelessWidget {
                           showError("Passwords do not match!");
                           return;
                         }
-
+                        UserInfo.userName = userName.text.trim();
+                        UserInfo.email = emailCon.text.trim();
                         // NAVIGATE TO MAIN APP
                         Navigator.push(
                           context,

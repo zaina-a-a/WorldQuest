@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:world_quest/on_boarding/screens/set_up.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_theme.dart';
@@ -29,13 +30,18 @@ class ProfileHeader extends StatelessWidget {
               ),
             ),
             IconButton(
-              onPressed: () {},
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const SetUp()),
+                );
+              },
               icon: const Icon(Icons.edit_outlined, color: AppColors.mulberry),
             ),
           ],
         ),
         const SizedBox(height: AppTheme.space8),
-        const ProfileAvatar(),
+        const ProfileAvatar(size: 65, borderWidth: 2, padding: 4),
         const SizedBox(height: AppTheme.space12),
         const ProfileInfo(),
         SizedBox(height: 10),

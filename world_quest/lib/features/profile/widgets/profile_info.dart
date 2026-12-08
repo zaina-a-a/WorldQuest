@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:world_quest/core/data/user_data.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_theme.dart';
@@ -15,14 +16,16 @@ class ProfileInfo extends StatelessWidget {
       children: [
         // Handwritten Name (Caveat)
         Text(
-          "Zozey.191",
+          UserInfo.profileName.isNotEmpty
+              ? UserInfo.profileName
+              : UserInfo.userName,
           style: AppTheme.handwrittenAccent.copyWith(fontSize: 40),
         ),
         const SizedBox(height: AppTheme.space4),
 
         // Major / Department
         Text(
-          "Computer Science • IT",
+          UserInfo.major,
           style: textTheme.bodyLarge?.copyWith(color: AppColors.mutedPlum),
         ),
         const SizedBox(height: AppTheme.space12),

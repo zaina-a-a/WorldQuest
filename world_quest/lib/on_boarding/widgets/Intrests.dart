@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:world_quest/core/theme/app_colors.dart';
 import 'package:world_quest/core/theme/app_theme.dart';
+import 'package:world_quest/core/data/user_data.dart';
 
 class Interests extends StatefulWidget {
   const Interests({super.key});
@@ -26,15 +27,13 @@ class _InterestsState extends State<Interests> {
     'Adventure 🧭',
   ];
 
-  final Set<String> selectedInterests = {};
-
   @override
   Widget build(BuildContext context) {
     return Wrap(
       spacing: AppTheme.space8,
       runSpacing: AppTheme.space8,
       children: interests.map((interest) {
-        final isSelected = selectedInterests.contains(interest);
+        final isSelected = UserInfo.interests.contains(interest);
 
         return FilterChip(
           label: Text(
@@ -45,9 +44,9 @@ class _InterestsState extends State<Interests> {
           onSelected: (selected) {
             setState(() {
               if (selected) {
-                selectedInterests.add(interest);
+                UserInfo.interests.add(interest);
               } else {
-                selectedInterests.remove(interest);
+                UserInfo.interests.remove(interest);
               }
             });
           },

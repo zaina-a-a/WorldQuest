@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:world_quest/core/theme/app_colors.dart';
 import 'package:world_quest/core/theme/app_theme.dart';
+import 'package:world_quest/core/data/user_data.dart';
 import 'package:world_quest/core/widgets/button_nav_bar.dart';
 import 'package:world_quest/core/widgets/gradient_background.dart';
 import 'package:world_quest/features/profile/screens/profile_screen.dart';
@@ -80,7 +81,7 @@ Widget inputUserMajor() {
   return appDropdown(
     hint: 'Select your major',
     options: majors,
-    onSelected: (_) {},
+    onSelected: (value) => UserInfo.major = value ?? '',
   );
 }
 
@@ -114,7 +115,7 @@ class SetUp extends StatelessWidget {
                     Row(
                       spacing: AppTheme.space12,
                       children: [
-                        ProfileAvatar(),
+                        ProfileAvatar(borderWidth: 2, size: 62, padding: 4),
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -168,6 +169,7 @@ class SetUp extends StatelessWidget {
                       height: 55,
                       child: ElevatedButton(
                         onPressed: () {
+                          UserInfo.profileName = userName.text;
                           Navigator.push(
                             context,
                             MaterialPageRoute(
