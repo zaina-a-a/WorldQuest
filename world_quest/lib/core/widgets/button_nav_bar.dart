@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:world_quest/core/theme/app_colors.dart';
 import 'package:world_quest/core/theme/app_theme.dart';
 import 'package:world_quest/features/collection/screens/collection_screen.dart';
+import 'package:world_quest/features/map/screens/map_screen.dart';
 import 'package:world_quest/features/profile/screens/profile_screen.dart';
 import 'package:world_quest/features/home/screens/home_screen.dart';
 
@@ -76,17 +77,17 @@ class ButtonNavBar extends StatelessWidget {
     if (index == currentIndex) return;
 
     final Widget screen;
+
     switch (index) {
       case 0:
         screen = const HomeScreen();
+      case 1:
+        screen = const MapScreen();
       case 2:
         screen = const CollectionScreen();
       case 3:
         screen = const MainProfile();
       default:
-        // The map screen isn't built yet.
-        ScaffoldMessenger.of(context)
-            .showSnackBar(const SnackBar(content: Text('Map coming soon!')));
         return;
     }
     // Replace the current tab so screens don't pile up.

@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:world_quest/core/theme/app_colors.dart';
 import 'package:world_quest/core/theme/app_theme.dart';
 import 'package:world_quest/core/widgets/gradient_background.dart';
+import 'package:world_quest/features/map/map.dart';
 import 'package:world_quest/on_boarding/screens/sign_in.dart';
 import 'package:world_quest/on_boarding/screens/sign_up.dart'; // adjust to your file name
 
@@ -44,22 +45,7 @@ class Welcome extends StatelessWidget {
                   elevation: 4,
                   shadowColor: AppColors.deepPlum.withValues(alpha: 0.15),
                   clipBehavior: Clip.antiAlias,
-                  child: Image.asset(
-                    'assets/images/campus_illustration.png',
-                    height: 220,
-                    width: double.infinity,
-                    fit: BoxFit.cover,
-                    errorBuilder: (_, _, _) => Container(
-                      height: 220,
-                      color: AppColors.rosewater,
-                      alignment: Alignment.center,
-                      child: const Icon(
-                        Icons.account_balance,
-                        color: AppColors.mulberry,
-                        size: 48,
-                      ),
-                    ),
-                  ),
+                  child: CampusMap(),
                 ),
                 const Spacer(),
 
