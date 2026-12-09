@@ -3,6 +3,7 @@ plugins {
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
 }
+apply(plugin = "com.google.gms.google-services")
 
 android {
     namespace = "com.example.world_quest"
