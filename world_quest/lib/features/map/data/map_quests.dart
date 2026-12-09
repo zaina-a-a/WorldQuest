@@ -10,8 +10,6 @@ class MapQuest {
   final String distance;
   final int points;
   final QuestStatus status;
-  final double x; // 0 to 1, left to right on the map
-  final double y; // 0 to 1, top to bottom on the map
   final double lat;
   final double lng;
   const MapQuest({
@@ -24,8 +22,6 @@ class MapQuest {
     required this.distance,
     required this.points,
     required this.status,
-    required this.x,
-    required this.y,
     required this.lat,
     required this.lng,
   });
@@ -43,8 +39,6 @@ class MapQuests {
       distance: '30 m',
       points: 10,
       status: QuestStatus.available,
-      x: 0.45,
-      y: 0.30,
       lat: 32.0145,
       lng: 35.8715, // Campus Compass
       // Green Spotter
@@ -60,8 +54,6 @@ class MapQuests {
       distance: '60 m',
       points: 25,
       status: QuestStatus.available,
-      x: 0.25,
-      y: 0.55,
       lat: 32.0138,
       lng: 35.8700,
     ),
@@ -75,8 +67,6 @@ class MapQuests {
       distance: '420 m',
       points: 50,
       status: QuestStatus.outOfRange,
-      x: 0.70,
-      y: 0.60,
       lat: 32.0150,
       lng: 35.8735,
     ),
