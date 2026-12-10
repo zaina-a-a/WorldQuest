@@ -53,18 +53,18 @@ class AppPalette extends ThemeExtension<AppPalette> {
     id: 'rose',
     name: 'Rose',
     brightness: Brightness.light,
-    primary: AppColors.mulberry,
-    onPrimary: AppColors.ivory,
-    background: AppColors.ivory,
-    surface: AppColors.ivory,
-    card: AppColors.champagne,
-    tint: AppColors.rosewater,
-    accent: AppColors.dustyRose,
-    textStrong: AppColors.deepPlum,
-    ink: AppColors.ink,
-    textMuted: AppColors.mutedPlum,
-    gradientStart: AppColors.mulberry,
-    gradientEnd: AppColors.cream,
+    primary: AppColorsRose.mulberry,
+    onPrimary: AppColorsRose.ivory,
+    background: AppColorsRose.ivory,
+    surface: AppColorsRose.ivory,
+    card: AppColorsRose.champagne,
+    tint: AppColorsRose.rosewater,
+    accent: AppColorsRose.dustyRose,
+    textStrong: AppColorsRose.deepPlum,
+    ink: AppColorsRose.ink,
+    textMuted: AppColorsRose.mutedPlum,
+    gradientStart: AppColorsRose.mulberry,
+    gradientEnd: AppColorsRose.cream,
   );
 
   /// Sage + forest green (Figma: "Botanical").
@@ -194,5 +194,6 @@ class AppPalette extends ThemeExtension<AppPalette> {
 }
 
 extension AppPaletteContext on BuildContext {
-  AppPalette get palette => Theme.of(this).extension<AppPalette>()!;
+  AppPalette get palette =>
+      Theme.of(this).extension<AppPalette>() ?? AppPalette.rose;
 }

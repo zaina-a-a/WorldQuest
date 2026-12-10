@@ -10,8 +10,9 @@ class QuestTime extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       elevation: 4,
-      shadowColor: AppColors.deepPlum.withValues(alpha: 0.15),
+      shadowColor: Theme.of(context).colorScheme.shadow,
       child: _timeCard(
+        context: context,
         value: '8 min attempt',
         points: '+10 points',
         label: 'Complete your 3rd General quest to unlock Campus Scout.',
@@ -20,6 +21,7 @@ class QuestTime extends StatelessWidget {
   }
 
   Widget _timeCard({
+    required BuildContext context,
     required String value,
     required String points,
     required String label,
@@ -27,21 +29,24 @@ class QuestTime extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(AppTheme.space16),
       decoration: BoxDecoration(
-        color: AppColors.champagne,
+        //color: Theme.of(context).colorScheme.surface,
         borderRadius: BorderRadius.circular(AppTheme.radiusLarge),
       ),
       child: Column(
         children: [
           Row(
             children: [
-              Icon(Icons.access_time, color: AppColors.mulberry),
+              Icon(
+                Icons.access_time,
+                color: Theme.of(context).colorScheme.onSurface,
+              ),
               const SizedBox(width: AppTheme.space16),
               Text(
                 value,
                 style: GoogleFonts.lato(
                   fontSize: 14,
                   fontWeight: FontWeight.w700,
-                  color: AppColors.deepPlum,
+                  color: Theme.of(context).colorScheme.onSurface,
                 ),
               ),
               const Spacer(),
@@ -50,15 +55,18 @@ class QuestTime extends StatelessWidget {
                 style: GoogleFonts.lato(
                   fontSize: 14,
                   fontWeight: FontWeight.w700,
-                  color: AppColors.deepPlum,
+                  color: Theme.of(context).colorScheme.onSurface,
                 ),
               ),
             ],
           ),
-          const SizedBox(height: AppTheme.space16),
+          SizedBox(height: AppTheme.space16),
           Text(
             label,
-            style: GoogleFonts.lato(fontSize: 12, color: AppColors.mutedPlum),
+            style: GoogleFonts.lato(
+              fontSize: 12,
+              color: Theme.of(context).colorScheme.onSurface,
+            ),
           ),
         ],
       ),
@@ -71,10 +79,11 @@ class QuestLocation extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-      color: AppColors.rosewater,
+      color: Theme.of(context).colorScheme.surfaceBright,
       elevation: 4,
-      shadowColor: AppColors.deepPlum.withValues(alpha: 0.15),
+      shadowColor: Theme.of(context).colorScheme.shadow,
       child: _locationCard(
+        context: context,
         location: 'Library courtyard',
         distance: '30 m away · You’re within the 80 m start area',
         details: 'Public outdoor area · Step-free access',
@@ -83,6 +92,7 @@ class QuestLocation extends StatelessWidget {
   }
 
   Widget _locationCard({
+    required BuildContext context,
     required String location,
     required String distance,
     required String details,
@@ -90,7 +100,7 @@ class QuestLocation extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(AppTheme.space16),
       decoration: BoxDecoration(
-        color: AppColors.rosewater,
+        //  color: Theme.of(context).colorScheme.surface,
         borderRadius: BorderRadius.circular(AppTheme.radiusLarge),
       ),
       child: Column(
@@ -98,14 +108,17 @@ class QuestLocation extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(Icons.location_on_outlined, color: AppColors.mulberry),
+              Icon(
+                Icons.location_on_outlined,
+                color: Theme.of(context).colorScheme.onSurface,
+              ),
               const SizedBox(width: AppTheme.space12),
               Text(
                 location,
                 style: GoogleFonts.lato(
                   fontSize: 14,
                   fontWeight: FontWeight.w700,
-                  color: AppColors.deepPlum,
+                  color: Theme.of(context).colorScheme.onSurface,
                 ),
               ),
             ],
@@ -116,13 +129,16 @@ class QuestLocation extends StatelessWidget {
             style: GoogleFonts.lato(
               fontSize: 13,
               fontWeight: FontWeight.w700,
-              color: AppColors.deepPlum,
+              color: Theme.of(context).colorScheme.onSurface,
             ),
           ),
           const SizedBox(height: AppTheme.space16),
           Text(
             details,
-            style: GoogleFonts.lato(fontSize: 12, color: AppColors.mutedPlum),
+            style: GoogleFonts.lato(
+              fontSize: 12,
+              color: Theme.of(context).colorScheme.onSurface,
+            ),
           ),
         ],
       ),
@@ -137,6 +153,7 @@ class QuestSteps extends StatelessWidget {
   Widget build(BuildContext context) {
     return SizedBox(
       child: _stepsList(
+        context: context,
         value: '8 min attempt',
         points: '+10 points',
         label: 'Complete your 3rd General quest to unlock Campus Scout.',
@@ -145,6 +162,7 @@ class QuestSteps extends StatelessWidget {
   }
 
   Widget _stepsList({
+    required BuildContext context,
     required String value,
     required String points,
     required String label,
@@ -154,16 +172,28 @@ class QuestSteps extends StatelessWidget {
         shrinkWrap: true,
         physics: const NeverScrollableScrollPhysics(),
         children: [
-          numberedStep(1, 'Find the hidden statue in the library courtyard.'),
-          numberedStep(2, 'Solve the riddle to unlock the next clue.'),
-          numberedStep(3, 'Take a photo of the landmark and upload it.'),
+          numberedStep(
+            context,
+            1,
+            'Find the hidden statue in the library courtyard.',
+          ),
+          numberedStep(context, 2, 'Solve the riddle to unlock the next clue.'),
+          numberedStep(
+            context,
+            3,
+            'Take a photo of the landmark and upload it.',
+          ),
         ],
       ),
     );
   }
 }
 
-Widget numberedStep(int stepNumber, String stepDescription) {
+Widget numberedStep(
+  BuildContext context,
+  int stepNumber,
+  String stepDescription,
+) {
   return ListTile(
     leading: CircleAvatar(
       backgroundColor: const Color.fromARGB(79, 240, 220, 227),
@@ -172,7 +202,7 @@ Widget numberedStep(int stepNumber, String stepDescription) {
         style: GoogleFonts.lato(
           fontSize: 14,
           fontWeight: FontWeight.w700,
-          color: AppColors.mulberry,
+          color: Theme.of(context).colorScheme.onSurface,
         ),
       ),
     ),
@@ -181,7 +211,7 @@ Widget numberedStep(int stepNumber, String stepDescription) {
       style: GoogleFonts.lato(
         fontSize: 14,
         fontWeight: FontWeight.w700,
-        color: AppColors.deepPlum,
+        color: Theme.of(context).colorScheme.onSurface,
       ),
     ),
   );
@@ -194,20 +224,25 @@ class QuestChecking extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       elevation: 4,
-      shadowColor: AppColors.deepPlum.withValues(alpha: 0.15),
+      shadowColor: Theme.of(context).colorScheme.shadow,
       child: _CheckingCard(
+        context: context,
         title: "How it's verified",
         label: 'Location check + quest QR + one answer. No photos or personal information needed. One reward per quest.',
       ),
     );
   }
 
-  Widget _CheckingCard({required String title, required String label}) {
+  Widget _CheckingCard({
+    required BuildContext context,
+    required String title,
+    required String label,
+  }) {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(AppTheme.space16),
       decoration: BoxDecoration(
-        color: AppColors.ivory,
+        //color: Theme.of(context).colorScheme.surface,
         borderRadius: BorderRadius.circular(AppTheme.radiusLarge),
       ),
       child: Column(
@@ -218,7 +253,7 @@ class QuestChecking extends StatelessWidget {
             style: GoogleFonts.lato(
               fontSize: 18,
               fontWeight: FontWeight.w700,
-              color: AppColors.deepPlum,
+              //color: Theme.of(context).colorScheme.onSurface,
             ),
           ),
           const SizedBox(height: AppTheme.space8),
@@ -226,7 +261,7 @@ class QuestChecking extends StatelessWidget {
             label,
             style: GoogleFonts.lato(
               fontSize: 14,
-              color: AppColors.mutedPlum,
+              //color: Theme.of(context).colorScheme.onSurface,
               height: 1.4,
             ),
           ),
@@ -239,7 +274,6 @@ class QuestChecking extends StatelessWidget {
 class QuestTags extends StatelessWidget {
   final String category;
   final String difficulty;
-
   const QuestTags({
     super.key,
     required this.category,
@@ -251,52 +285,36 @@ class QuestTags extends StatelessWidget {
     return Row(
       children: [
         Card(
-          color: AppColors.rosewater,
+          color: Theme.of(context).colorScheme.primaryContainer,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(AppTheme.radiusSmall),
-            side: BorderSide(
-              color: AppColors.dustyRose.withValues(alpha: 0.4),
-              width: 1,
-            ),
           ),
-          child: _tagCard(
-            label: category,
-            backgroundColor: AppColors.rosewater,
-          ),
+          child: _tagCard(label: category),
         ),
         const SizedBox(width: AppTheme.space8),
         Card(
-          color: AppColors.champagne,
+          color: Theme.of(context).colorScheme.surface,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(AppTheme.radiusSmall),
-            side: const BorderSide(color: AppColors.rosewater, width: 1),
           ),
-          child: _tagCard(
-            label: difficulty,
-            backgroundColor: AppColors.champagne,
-          ),
+          child: _tagCard(label: difficulty),
         ),
       ],
     );
   }
 
-  Widget _tagCard({required String label, required Color backgroundColor}) {
+  Widget _tagCard({required String label}) {
     return Container(
       padding: const EdgeInsets.symmetric(
         horizontal: AppTheme.space16,
         vertical: AppTheme.space8,
       ),
       decoration: BoxDecoration(
-        color: backgroundColor,
         borderRadius: BorderRadius.circular(AppTheme.radiusSmall),
       ),
       child: Text(
         label,
-        style: GoogleFonts.lato(
-          fontSize: 13,
-          fontWeight: FontWeight.w700,
-          color: AppColors.mulberry,
-        ),
+        style: GoogleFonts.lato(fontSize: 13, fontWeight: FontWeight.w700),
       ),
     );
   }

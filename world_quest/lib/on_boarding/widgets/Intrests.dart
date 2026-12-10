@@ -50,14 +50,18 @@ class _InterestsState extends State<Interests> {
               }
             });
           },
-          backgroundColor: AppColors.ivory,
-          selectedColor: AppColors.mulberry,
-          checkmarkColor: AppColors.rosewater,
+          //backgroundColor: Theme.of(context).colorScheme.surface,
+          //selectedColor: Theme.of(context).colorScheme.primary,
+          //checkmarkColor: Theme.of(context).colorScheme.onPrimary,
           side: BorderSide(
-            color: isSelected ? AppColors.mulberry : AppColors.rosewater,
+            color: isSelected
+                ? Theme.of(context).colorScheme.surfaceVariant
+                : Theme.of(context).colorScheme.outline,
           ),
           labelStyle: TextStyle(
-            color: isSelected ? AppColors.ivory : AppColors.mulberry,
+            color: isSelected
+                ? Theme.of(context).colorScheme.onSurface
+                : Theme.of(context).colorScheme.onSurfaceVariant,
           ),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(AppTheme.radiusSmall),

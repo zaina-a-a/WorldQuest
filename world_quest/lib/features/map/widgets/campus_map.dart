@@ -40,7 +40,7 @@ class CampusMap extends StatelessWidget {
                 height: 36,
                 child: GestureDetector(
                   onTap: () => onSelect(i),
-                  child: _pin(quests[i].status, i == selected),
+                  child: _pin(context, quests[i].status, i == selected),
                 ),
               ),
           ],
@@ -52,7 +52,7 @@ class CampusMap extends StatelessWidget {
     );
   }
 
-  Widget _pin(QuestStatus status, bool isSelected) {
+  Widget _pin(BuildContext context, QuestStatus status, bool isSelected) {
     final icon = switch (status) {
       QuestStatus.available => Icons.location_on,
       QuestStatus.outOfRange => Icons.lock_outline,
@@ -62,13 +62,20 @@ class CampusMap extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: isSelected ? AppColors.mulberry : AppColors.ivory,
-        border: Border.all(color: AppColors.mulberry, width: 2),
+        color: isSelected
+            ? Theme.of(context).colorScheme.primary
+            : Theme.of(context).colorScheme.primaryContainer,
+        border: Border.all(
+          color: Theme.of(context).colorScheme.onSurface,
+          width: 2,
+        ),
       ),
       child: Icon(
         icon,
         size: 20,
-        color: isSelected ? AppColors.ivory : AppColors.mulberry,
+        color: isSelected
+            ? Theme.of(context).colorScheme.onPrimary
+            : Theme.of(context).colorScheme.onSurface,
       ),
     );
   }

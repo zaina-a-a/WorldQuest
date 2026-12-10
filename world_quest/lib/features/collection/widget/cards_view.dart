@@ -17,12 +17,12 @@ class CardsView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        const ProgressCard(
+        ProgressCard(
           title: 'Your adventures, one keepsake at a time',
           titleSize: 12,
           progressLabel: 'Campus Pathfinder · Unlock at 8 General quests',
           progress: 3 / 8,
-          color: AppColors.rosewater,
+          color: Theme.of(context).colorScheme.primary,
         ),
         const SizedBox(height: AppTheme.space16),
         GridView.count(
@@ -33,10 +33,10 @@ class CardsView extends StatelessWidget {
           mainAxisSpacing: AppTheme.space12,
           crossAxisSpacing: AppTheme.space12,
           childAspectRatio: 0.66,
-          children: const [
+          children: [
             CollectibleCard(
               suit: _spade,
-              suitColor: AppColors.deepPlum,
+              suitColor: Theme.of(context).colorScheme.primary,
               icon: Icons.explore_outlined,
               category: 'Explorer',
               name: 'Campus Scout',
@@ -44,7 +44,7 @@ class CardsView extends StatelessWidget {
             ),
             CollectibleCard(
               suit: _diamond,
-              suitColor: Colors.red,
+              suitColor: Theme.of(context).colorScheme.primary,
               icon: Icons.menu_book_outlined,
               category: 'Academic',
               name: 'First Principles',
@@ -53,7 +53,7 @@ class CardsView extends StatelessWidget {
             ),
             CollectibleCard(
               suit: _club,
-              suitColor: AppColors.deepPlum,
+              suitColor: Theme.of(context).colorScheme.primary,
               icon: Icons.eco_outlined,
               category: 'Green Campus',
               name: 'Card name', // cut off in the screenshot

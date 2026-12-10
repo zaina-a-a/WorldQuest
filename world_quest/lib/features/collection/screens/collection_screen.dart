@@ -50,7 +50,7 @@ class _CollectionScreenState extends State<CollectionScreen> {
                     'Your campus adventures, collected.',
                     style: GoogleFonts.lato(
                       fontSize: 13,
-                      color: AppColors.mutedPlum,
+                      color: Theme.of(context).colorScheme.onSurface,
                     ),
                   ),
                 ],
@@ -81,13 +81,16 @@ class _CollectionScreenState extends State<CollectionScreen> {
               fontSize: 28,
               fontStyle: FontStyle.italic,
               fontWeight: FontWeight.w600,
-              color: AppColors.deepPlum,
+              color: Theme.of(context).colorScheme.onSurface,
               height: 1.1,
             ),
           ),
         ),
         if (_selectedTab == 0)
-          const Icon(Icons.copy_outlined, color: AppColors.mulberry),
+          Icon(
+            Icons.copy_outlined,
+            color: Theme.of(context).colorScheme.primary,
+          ),
       ],
     );
   }

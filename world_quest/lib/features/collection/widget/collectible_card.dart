@@ -23,23 +23,25 @@ class CollectibleCard extends StatelessWidget {
     this.owned = false,
   });
 
-  Color get _color => owned ? AppColors.champagne : AppColors.rosewater;
+  Color _color(BuildContext context) => owned
+      ? Theme.of(context).colorScheme.primary
+      : Theme.of(context).colorScheme.surface;
 
   @override
   Widget build(BuildContext context) {
     return Card(
-      color: _color,
+      color: _color(context),
       elevation: 4,
-      shadowColor: AppColors.deepPlum.withValues(alpha: 0.15),
-      child: _collectibleCard(),
+      shadowColor: Theme.of(context).colorScheme.primary.withOpacity(0.15),
+      child: _collectibleCard(context),
     );
   }
 
-  Widget _collectibleCard() {
+  Widget _collectibleCard(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(AppTheme.space8),
       decoration: BoxDecoration(
-        color: _color,
+        color: _color(context),
         borderRadius: BorderRadius.circular(AppTheme.radiusLarge),
       ),
       child: Column(
@@ -51,13 +53,17 @@ class CollectibleCard extends StatelessWidget {
               child: Icon(
                 icon,
                 size: 40,
-                color: AppColors.mulberry.withValues(alpha: owned ? 1 : 0.4),
+                color: Theme.of(context).colorScheme.onSurface
+                    .withOpacity(owned ? 1 : 0.4),
               ),
             ),
           ),
           Text(
             category.toUpperCase(),
-            style: GoogleFonts.lato(fontSize: 9, color: AppColors.mutedPlum),
+            style: GoogleFonts.lato(
+              fontSize: 9,
+              color: Theme.of(context).colorScheme.onSurface.withOpacity(0.6),
+            ),
           ),
           Text(
             name,
@@ -66,7 +72,7 @@ class CollectibleCard extends StatelessWidget {
             style: GoogleFonts.lato(
               fontSize: 13,
               fontWeight: FontWeight.w700,
-              color: AppColors.deepPlum,
+              color: Theme.of(context).colorScheme.onSurface,
             ),
           ),
           const SizedBox(height: AppTheme.space8),
@@ -80,7 +86,8 @@ class CollectibleCard extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: GoogleFonts.lato(
                     fontSize: 10,
-                    color: AppColors.mutedPlum,
+                    color: Theme.of(context).colorScheme.onSurface
+                        .withOpacity(0.6),
                   ),
                 ),
               ),

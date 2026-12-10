@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-class AppColors {
-  AppColors._();
+class AppColorsRose {
+  AppColorsRose._();
 
   // Primary & Brand Accents
   static const Color mulberry = Color(0xFF75435F);

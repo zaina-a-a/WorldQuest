@@ -12,7 +12,7 @@ class QuestCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: const Color.fromARGB(82, 255, 255, 255),
+      //color: Theme.of(context).colorScheme.surface,
       child: Padding(
         padding: AppTheme.cardPadding,
         child: Column(
@@ -33,10 +33,10 @@ class QuestCard extends StatelessWidget {
                       ),
                     );
                   },
-                  icon: const Icon(
+                  icon: Icon(
                     Icons.arrow_back_ios_new,
                     size: 18,
-                    color: AppColors.deepPlum,
+                    //color: Theme.of(context).colorScheme.onSurface,
                   ),
                 ),
                 const SizedBox(width: AppTheme.space8),
@@ -46,7 +46,7 @@ class QuestCard extends StatelessWidget {
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
                     letterSpacing: 1.0,
-                    color: AppColors.deepPlum,
+                    // color: Theme.of(context).colorScheme.onSurface,
                   ),
                 ),
               ],
@@ -64,10 +64,11 @@ class QuestCard extends StatelessWidget {
                   return Container(
                     width: double.infinity,
                     height: 240,
-                    color: AppColors.rosewater,
-                    child: const Icon(
+                    //color: Theme.of(context).colorScheme.surface,
+                    child: Icon(
                       Icons.image_not_supported_outlined,
                       size: 48,
+                      //color: Theme.of(context).colorScheme.onSurface,
                     ),
                   );
                 },
@@ -80,7 +81,7 @@ class QuestCard extends StatelessWidget {
               style: GoogleFonts.cormorantGaramond(
                 fontSize: 22,
                 fontWeight: FontWeight.w700,
-                color: AppColors.mulberry,
+                //color: Theme.of(context).colorScheme.primary,
               ),
             ),
             Text(
@@ -88,7 +89,7 @@ class QuestCard extends StatelessWidget {
               style: GoogleFonts.lato(
                 fontSize: 14,
                 fontWeight: FontWeight.w500,
-                color: AppColors.deepPlum,
+                //color: Theme.of(context).colorScheme.onSurface,
               ),
             ),
             const SizedBox(height: 15),
@@ -102,7 +103,10 @@ class QuestCard extends StatelessWidget {
             Text(
               'Your profile never shares your live location.',
               textAlign: TextAlign.center,
-              style: GoogleFonts.lato(fontSize: 9.5, color: AppColors.mulberry),
+              style: GoogleFonts.lato(
+                fontSize: 9.5,
+                //  color: Theme.of(context).colorScheme.onSurface,
+              ),
             ),
           ],
         ),

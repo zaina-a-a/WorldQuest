@@ -54,9 +54,9 @@ class CampusMap extends StatelessWidget {
                             builder: (_) => const QuestScreen(),
                           ),
                         ),
-                        child: const Icon(
+                        child: Icon(
                           Icons.location_on,
-                          color: AppColors.mulberry,
+                          color: Theme.of(context).colorScheme.primary,
                           size: 32,
                         ),
                       ),

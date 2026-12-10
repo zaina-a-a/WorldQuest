@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:world_quest/core/theme/app_colors.dart';
+//import 'package:world_quest/core/theme/app_colors.dart';
 import 'package:world_quest/core/theme/app_theme.dart';
 import 'package:world_quest/features/collection/screens/collection_screen.dart';
 import 'package:world_quest/features/map/screens/map_screen.dart';
@@ -16,7 +16,7 @@ class ButtonNavBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: AppColors.ivory,
+      color: Theme.of(context).colorScheme.surface,
       child: SafeArea(
         top: false,
         child: Padding(
@@ -52,20 +52,27 @@ class ButtonNavBar extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(
               horizontal: AppTheme.space16,
-              vertical: 4,
+              vertical: AppTheme.space8,
             ),
             decoration: BoxDecoration(
-              color: selected ? AppColors.rosewater : Colors.transparent,
-              borderRadius: BorderRadius.circular(AppTheme.radiusLarge),
+              color: selected
+                  ? Theme.of(context).colorScheme.primaryContainer
+                  : Colors.transparent,
+              borderRadius: BorderRadius.circular(AppTheme.radiusSmall),
             ),
-            child: Icon(icon, size: 26, color: AppColors.mulberry),
+            child: Icon(
+              icon,
+              size: 26,
+              //color: Theme.of(context).colorScheme.onTertiaryFixedVariant
+              //  .withOpacity(selected ? 1 : 0.4),
+            ),
           ),
           Text(
             label,
             style: GoogleFonts.lato(
               fontSize: 11,
               fontWeight: selected ? FontWeight.w700 : FontWeight.w400,
-              color: AppColors.mulberry,
+              color: Theme.of(context).colorScheme.onSurface,
             ),
           ),
         ],

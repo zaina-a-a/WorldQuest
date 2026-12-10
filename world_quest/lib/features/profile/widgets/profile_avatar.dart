@@ -23,9 +23,9 @@ class ProfileAvatar extends StatelessWidget {
       padding: EdgeInsets.all(padding),
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: AppColors.champagne,
+        color: Theme.of(context).colorScheme.surface,
         border: Border.all(
-          color: AppColors.dustyRose.withValues(alpha: 0.5),
+          color: Theme.of(context).colorScheme.outline,
           width: borderWidth,
         ),
       ),
@@ -39,11 +39,11 @@ class ProfileAvatar extends StatelessWidget {
             return Container(
               width: size,
               height: size,
-              color: AppColors.rosewater,
+              color: Theme.of(context).colorScheme.surface,
               child: Icon(
                 Icons.person,
                 size: size * 0.6,
-                color: AppColors.mulberry,
+                color: Theme.of(context).colorScheme.onSurface,
               ),
             );
           },

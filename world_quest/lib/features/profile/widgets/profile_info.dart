@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:world_quest/core/data/user_data.dart';
+import 'package:world_quest/core/theme/app_palette.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_theme.dart';
@@ -19,14 +20,18 @@ class ProfileInfo extends StatelessWidget {
           UserInfo.profileName.isNotEmpty
               ? UserInfo.profileName
               : UserInfo.userName,
-          style: AppTheme.handwrittenAccent.copyWith(fontSize: 40),
+          style: AppTheme.handwrittenAccent(context.palette)
+              .copyWith(fontSize: 40),
         ),
         const SizedBox(height: AppTheme.space4),
 
         // Major / Department
         Text(
           UserInfo.major,
-          style: textTheme.bodyLarge?.copyWith(color: AppColors.mutedPlum),
+          style: textTheme.bodyLarge?.copyWith(
+            color: Theme.of(context).colorScheme.onSurface
+                .withValues(alpha: 0.5),
+          ),
         ),
         const SizedBox(height: AppTheme.space12),
 
@@ -37,12 +42,14 @@ class ProfileInfo extends StatelessWidget {
             vertical: AppTheme.space8,
           ),
           decoration: BoxDecoration(
-            color: AppColors.mulberry,
+            color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(100),
           ),
           child: Text(
             "Logical CS",
-            style: textTheme.labelLarge?.copyWith(color: AppColors.champagne),
+            style: textTheme.labelLarge?.copyWith(
+              color: Theme.of(context).colorScheme.onSurface,
+            ),
           ),
         ),
         const SizedBox(height: AppTheme.space12),
@@ -57,14 +64,14 @@ class ProfileInfo extends StatelessWidget {
                 vertical: AppTheme.space4,
               ),
               decoration: BoxDecoration(
-                color: AppColors.cream,
+                color: Theme.of(context).colorScheme.surfaceBright,
                 borderRadius: BorderRadius.circular(8),
                 //  border: Border.all(color: AppColors.rosewater, width: 0.5),
               ),
               child: Text(
                 "1280",
                 style: textTheme.labelLarge?.copyWith(
-                  color: AppColors.mulberry,
+                  color: Theme.of(context).colorScheme.onSurface,
                 ),
               ),
             ),
@@ -73,7 +80,8 @@ class ProfileInfo extends StatelessWidget {
               "total points",
               style: textTheme.bodyMedium?.copyWith(
                 fontWeight: FontWeight.w600,
-                color: AppColors.mutedPlum,
+                color: Theme.of(context).colorScheme.onSurface
+                    .withValues(alpha: 0.5),
               ),
             ),
           ],

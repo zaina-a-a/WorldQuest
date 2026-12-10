@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:world_quest/core/theme/app_palette.dart';
 
 import '../theme/app_theme.dart';
 
@@ -12,7 +13,9 @@ class GradientBackground extends StatelessWidget {
     return Container(
       width: double.infinity,
       height: double.infinity,
-      decoration: BoxDecoration(gradient: AppTheme.backgroundGradient),
+      decoration: BoxDecoration(
+        gradient: AppTheme.backgroundGradient(context.palette),
+      ),
       child: child,
     );
   }

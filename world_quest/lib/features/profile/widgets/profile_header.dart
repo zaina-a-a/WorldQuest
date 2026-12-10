@@ -25,7 +25,8 @@ class ProfileHeader extends StatelessWidget {
                 textAlign: TextAlign.center,
                 style: textTheme.labelSmall?.copyWith(
                   fontSize: 12,
-                  color: AppColors.deepPlum,
+                  color: Theme.of(context).colorScheme.onSurface
+                      .withValues(alpha: 0.5),
                 ),
               ),
             ),
@@ -36,7 +37,10 @@ class ProfileHeader extends StatelessWidget {
                   MaterialPageRoute(builder: (context) => const SetUp()),
                 );
               },
-              icon: const Icon(Icons.edit_outlined, color: AppColors.mulberry),
+              icon: Icon(
+                Icons.edit_outlined,
+                color: Theme.of(context).colorScheme.onSurface,
+              ),
             ),
           ],
         ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:world_quest/core/theme/app_palette.dart';
 import 'package:world_quest/core/theme/app_theme.dart';
 import 'package:world_quest/features/profile/widgets/profile_background.dart';
 import 'package:world_quest/features/quests/widgets/quest_card.dart';
@@ -10,13 +11,7 @@ class QuestScreen extends StatelessWidget {
   const QuestScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.lightTheme,
-      home: const QuestProfile(),
-    );
-  }
+  Widget build(BuildContext context) => const QuestProfile();
 }
 
 class QuestProfile extends StatefulWidget {
@@ -62,7 +57,7 @@ class _QuestProfileState extends State<QuestProfile> {
         ),
       ),
       bottomNavigationBar: Container(
-        color: const Color.fromARGB(90, 255, 246, 230),
+        color: context.palette.card.withValues(alpha: 0.35),
         padding: AppTheme.cardPadding,
         child: ElevatedButton(
           onPressed: () {

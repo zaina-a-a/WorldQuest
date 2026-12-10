@@ -20,7 +20,10 @@ class ProfileBackground extends StatelessWidget {
             // height: 240,
             fit: BoxFit.cover,
             errorBuilder: (context, error, stackTrace) {
-              return Container(height: 240, color: AppColors.rosewater);
+              return Container(
+                height: 240,
+                color: Theme.of(context).colorScheme.surfaceBright,
+              );
             },
           ),
         ),
@@ -33,9 +36,10 @@ class ProfileBackground extends StatelessWidget {
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
                 colors: [
-                  AppColors.mulberry.withValues(alpha: 0.5),
-                  AppColors.cream.withValues(alpha: 0.52),
-                  AppColors.ivory,
+                  Theme.of(context).colorScheme.primary.withValues(alpha: 0.5),
+                  Theme.of(context).colorScheme.secondary
+                      .withValues(alpha: 0.52),
+                  Theme.of(context).colorScheme.surface,
                 ],
                 stops: const [0.0, 0.35, 0.55],
               ),

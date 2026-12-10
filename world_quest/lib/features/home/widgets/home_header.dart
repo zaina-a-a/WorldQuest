@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:world_quest/core/data/user_data.dart';
 import 'package:world_quest/core/theme/app_colors.dart';
+import 'package:world_quest/core/theme/app_palette.dart';
 import 'package:world_quest/core/theme/app_theme.dart';
 
 import '../../profile/widgets/profile_avatar.dart';
@@ -24,14 +25,15 @@ class HomeHeader extends StatelessWidget {
                     style: GoogleFonts.lato(
                       fontSize: 10,
                       fontWeight: FontWeight.w700,
-                      color: AppColors.deepPlum,
+                      color: Theme.of(context).colorScheme.primary,
                     ),
                   ),
                   Text(
                     UserInfo.profileName.isNotEmpty
                         ? UserInfo.profileName
                         : UserInfo.userName,
-                    style: AppTheme.handwrittenAccent.copyWith(fontSize: 34),
+                    style: AppTheme.handwrittenAccent(context.palette)
+                        .copyWith(fontSize: 34),
                   ),
                 ],
               ),
@@ -47,23 +49,26 @@ class HomeHeader extends StatelessWidget {
                 'University of Jordan',
                 style: GoogleFonts.lato(
                   fontSize: 13,
-                  color: AppColors.mutedPlum,
+                  color: Theme.of(context).colorScheme.onSurface
+                      .withValues(alpha: 0.6),
                 ),
               ),
             ),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
               decoration: BoxDecoration(
-                color: AppColors.champagne,
+                color: Theme.of(context).colorScheme.surface,
                 borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: AppColors.rosewater),
+                border: Border.all(
+                  color: Theme.of(context).colorScheme.primary,
+                ),
               ),
               child: Text(
                 '120',
                 style: GoogleFonts.lato(
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
-                  color: AppColors.mulberry,
+                  color: Theme.of(context).colorScheme.primary,
                 ),
               ),
             ),
@@ -73,7 +78,8 @@ class HomeHeader extends StatelessWidget {
               style: GoogleFonts.lato(
                 fontSize: 11,
                 fontWeight: FontWeight.w700,
-                color: AppColors.mutedPlum,
+                color: Theme.of(context).colorScheme.onSurface
+                    .withValues(alpha: 0.6),
               ),
             ),
           ],

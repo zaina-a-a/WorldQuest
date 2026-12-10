@@ -65,11 +65,8 @@ class _QuestTimerCardState extends State<QuestTimerCard> {
 
     return Card(
       elevation: 3,
-      shadowColor: AppColors.deepPlum.withValues(alpha: 0.12),
-      color: AppColors.rosewater,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(AppTheme.radiusLarge),
-        side: BorderSide(color: AppColors.champagne.withValues(alpha: 0.8)),
       ),
       child: Padding(
         padding: const EdgeInsets.all(AppTheme.space24),
@@ -78,11 +75,7 @@ class _QuestTimerCardState extends State<QuestTimerCard> {
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                const Icon(
-                  Icons.hourglass_bottom_rounded,
-                  size: 17,
-                  color: AppColors.mulberry,
-                ),
+                Icon(Icons.hourglass_bottom_rounded, size: 17),
                 const SizedBox(width: 8),
                 Text(
                   'TIME TO EXPLORE',
@@ -90,7 +83,6 @@ class _QuestTimerCardState extends State<QuestTimerCard> {
                     fontSize: 11,
                     fontWeight: FontWeight.w800,
                     letterSpacing: 1.5,
-                    color: AppColors.deepPlum,
                   ),
                 ),
               ],
@@ -104,7 +96,7 @@ class _QuestTimerCardState extends State<QuestTimerCard> {
                 fontSize: 46,
                 fontWeight: FontWeight.w800,
                 letterSpacing: 2,
-                color: AppColors.mulberry,
+
                 height: 1.1,
               ),
             ),
@@ -113,12 +105,7 @@ class _QuestTimerCardState extends State<QuestTimerCard> {
 
             ClipRRect(
               borderRadius: BorderRadius.circular(20),
-              child: LinearProgressIndicator(
-                value: progress,
-                minHeight: 7,
-                backgroundColor: AppColors.champagne,
-                valueColor: const AlwaysStoppedAnimation(AppColors.mulberry),
-              ),
+              child: LinearProgressIndicator(value: progress, minHeight: 7),
             ),
 
             const SizedBox(height: AppTheme.space12),
@@ -128,7 +115,7 @@ class _QuestTimerCardState extends State<QuestTimerCard> {
                   ? 'Time is up!'
                   : 'of ${widget.totalSeconds ~/ 60}:00 · '
                         'Take a breath. You’ve got this.',
-              style: GoogleFonts.lato(fontSize: 12, color: AppColors.mutedPlum),
+              style: GoogleFonts.lato(fontSize: 12),
             ),
           ],
         ),
@@ -147,6 +134,7 @@ class QuestProgressChecklist extends StatelessWidget {
     return Column(
       children: [
         _progressStep(
+          context: context,
           icon: Icons.location_on_rounded,
           title: 'Library courtyard',
           subtitle: 'Location verified',
@@ -154,18 +142,21 @@ class QuestProgressChecklist extends StatelessWidget {
         ),
 
         _progressStep(
+          context: context,
           icon: Icons.flag_rounded,
           title: 'Find the quest sign',
           completed: true,
         ),
 
         _progressStep(
+          context: context,
           icon: Icons.qr_code_scanner_rounded,
           title: 'Scan the courtyard QR',
           completed: true,
         ),
 
         _progressStep(
+          context: context,
           icon: Icons.lightbulb_outline_rounded,
           title: 'Solve the little riddle',
           subtitle: 'Current challenge',
@@ -177,6 +168,7 @@ class QuestProgressChecklist extends StatelessWidget {
   }
 
   Widget _progressStep({
+    required BuildContext context,
     required IconData icon,
     required String title,
     String? subtitle,
@@ -193,15 +185,20 @@ class QuestProgressChecklist extends StatelessWidget {
             height: 34,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: completed ? AppColors.mulberry : AppColors.rosewater,
+              color: completed
+                  ? Theme.of(context).colorScheme.secondary
+                  : Theme.of(context).colorScheme.surfaceVariant,
               border: Border.all(
-                color: AppColors.mulberry.withValues(alpha: 0.2),
+                color: Theme.of(context).colorScheme.primary
+                    .withValues(alpha: 0.2),
               ),
             ),
             child: Icon(
               completed ? Icons.check : icon,
               size: 17,
-              color: completed ? AppColors.champagne : AppColors.mulberry,
+              color: completed
+                  ? Theme.of(context).colorScheme.surface
+                  : Theme.of(context).colorScheme.onSurface,
             ),
           ),
 
@@ -218,7 +215,7 @@ class QuestProgressChecklist extends StatelessWidget {
                     style: GoogleFonts.lato(
                       fontSize: 14,
                       fontWeight: FontWeight.w700,
-                      color: AppColors.deepPlum,
+                      color: Theme.of(context).colorScheme.onSurface,
                     ),
                   ),
 
@@ -228,7 +225,7 @@ class QuestProgressChecklist extends StatelessWidget {
                       subtitle,
                       style: GoogleFonts.lato(
                         fontSize: 11,
-                        color: AppColors.mutedPlum,
+                        color: Theme.of(context).colorScheme.onSurface,
                       ),
                     ),
                   ],
@@ -238,22 +235,14 @@ class QuestProgressChecklist extends StatelessWidget {
           ),
 
           if (completed)
-            const Padding(
+            Padding(
               padding: EdgeInsets.only(top: 5),
-              child: Icon(
-                Icons.verified_rounded,
-                size: 16,
-                color: AppColors.mulberry,
-              ),
+              child: Icon(Icons.verified_rounded, size: 16),
             )
           else
-            const Padding(
+            Padding(
               padding: EdgeInsets.only(top: 5),
-              child: Icon(
-                Icons.radio_button_unchecked,
-                size: 16,
-                color: AppColors.mulberry,
-              ),
+              child: Icon(Icons.radio_button_unchecked, size: 16),
             ),
         ],
       ),
@@ -293,11 +282,11 @@ class _QuestClueCardState extends State<QuestClueCard> {
   Widget build(BuildContext context) {
     return Card(
       elevation: 3,
-      shadowColor: AppColors.deepPlum.withValues(alpha: 0.12),
-      color: AppColors.champagne,
+      shadowColor: Theme.of(context).colorScheme.surfaceVariant,
+
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(AppTheme.radiusLarge),
-        side: const BorderSide(color: AppColors.rosewater, width: 1.5),
+        side: BorderSide(width: 1.5),
       ),
       child: Padding(
         padding: const EdgeInsets.all(AppTheme.space24),
@@ -307,11 +296,7 @@ class _QuestClueCardState extends State<QuestClueCard> {
             // Label
             Row(
               children: [
-                const Icon(
-                  Icons.auto_awesome,
-                  size: 16,
-                  color: AppColors.mulberry,
-                ),
+                Icon(Icons.auto_awesome, size: 16),
                 const SizedBox(width: 8),
                 Text(
                   widget.clueLabel,
@@ -319,7 +304,6 @@ class _QuestClueCardState extends State<QuestClueCard> {
                     fontSize: 11,
                     fontWeight: FontWeight.w800,
                     letterSpacing: 1.3,
-                    color: AppColors.mutedPlum,
                   ),
                 ),
               ],
@@ -333,7 +317,7 @@ class _QuestClueCardState extends State<QuestClueCard> {
               style: GoogleFonts.cormorantGaramond(
                 fontSize: 25,
                 fontWeight: FontWeight.w700,
-                color: AppColors.ink,
+                color: Theme.of(context).colorScheme.onSurface,
                 height: 1.3,
               ),
             ),
@@ -342,7 +326,10 @@ class _QuestClueCardState extends State<QuestClueCard> {
 
             Text(
               widget.question,
-              style: GoogleFonts.lato(fontSize: 14, color: AppColors.mutedPlum),
+              style: GoogleFonts.lato(
+                fontSize: 14,
+                color: Theme.of(context).colorScheme.onSurface,
+              ),
             ),
 
             const SizedBox(height: 20),
@@ -371,13 +358,14 @@ class _QuestClueCardState extends State<QuestClueCard> {
                       ),
                       decoration: BoxDecoration(
                         color: isSelected
-                            ? AppColors.mulberry
-                            : AppColors.champagne,
+                            ? Theme.of(context).colorScheme.secondary
+                            : Theme.of(context).colorScheme.surface,
                         borderRadius: BorderRadius.circular(30),
                         border: Border.all(
                           color: isSelected
-                              ? AppColors.mulberry
-                              : AppColors.dustyRose.withValues(alpha: 0.5),
+                              ? Theme.of(context).colorScheme.secondary
+                              : Theme.of(context).colorScheme.onSurface
+                                    .withValues(alpha: 0.5),
                           width: 1.3,
                         ),
                       ),
@@ -388,8 +376,9 @@ class _QuestClueCardState extends State<QuestClueCard> {
                                 ? Icons.check_circle_rounded
                                 : Icons.circle_outlined,
                             color: isSelected
-                                ? AppColors.champagne
-                                : AppColors.mulberry,
+                                ? Theme.of(context).colorScheme.primary
+                                : Theme.of(context).colorScheme.primary
+                                      .withValues(alpha: 0.5),
                             size: 19,
                           ),
 
@@ -402,8 +391,8 @@ class _QuestClueCardState extends State<QuestClueCard> {
                                 fontSize: 14,
                                 fontWeight: FontWeight.w700,
                                 color: isSelected
-                                    ? AppColors.champagne
-                                    : AppColors.deepPlum,
+                                    ? Theme.of(context).colorScheme.primary
+                                    : Theme.of(context).colorScheme.onSurface,
                               ),
                             ),
                           ),
@@ -426,10 +415,10 @@ class _QuestClueCardState extends State<QuestClueCard> {
               },
               child: Row(
                 children: [
-                  const Icon(
+                  Icon(
                     Icons.lightbulb_outline_rounded,
                     size: 17,
-                    color: AppColors.mulberry,
+                    color: Theme.of(context).colorScheme.primary,
                   ),
                   const SizedBox(width: 8),
                   Text(
@@ -437,7 +426,7 @@ class _QuestClueCardState extends State<QuestClueCard> {
                     style: GoogleFonts.lato(
                       fontSize: 13,
                       fontWeight: FontWeight.w800,
-                      color: AppColors.mulberry,
+                      color: Theme.of(context).colorScheme.primary,
                     ),
                   ),
                   const Spacer(),
@@ -445,7 +434,7 @@ class _QuestClueCardState extends State<QuestClueCard> {
                     showHint
                         ? Icons.keyboard_arrow_up
                         : Icons.keyboard_arrow_down,
-                    color: AppColors.mulberry,
+                    color: Theme.of(context).colorScheme.primary,
                   ),
                 ],
               ),
@@ -462,14 +451,15 @@ class _QuestClueCardState extends State<QuestClueCard> {
                 margin: const EdgeInsets.only(top: 12),
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
-                  color: AppColors.rosewater.withValues(alpha: 0.6),
+                  color: Theme.of(context).colorScheme.surface
+                      .withValues(alpha: 0.6),
                   borderRadius: BorderRadius.circular(14),
                 ),
                 child: Text(
                   widget.hint,
                   style: GoogleFonts.lato(
                     fontSize: 13,
-                    color: AppColors.deepPlum,
+                    color: Theme.of(context).colorScheme.onSurface,
                     height: 1.5,
                   ),
                 ),
@@ -488,11 +478,12 @@ class _QuestClueCardState extends State<QuestClueCard> {
                     : widget.onSubmit ?? () {},
                 style: ElevatedButton.styleFrom(
                   elevation: 0,
-                  backgroundColor: AppColors.mulberry,
-                  disabledBackgroundColor: AppColors.dustyRose.withValues(
-                    alpha: 0.4,
-                  ),
-                  foregroundColor: AppColors.champagne,
+                  backgroundColor: Theme.of(context).colorScheme.primary,
+                  disabledBackgroundColor: Theme.of(context)
+                      .colorScheme
+                      .onSurface
+                      .withValues(alpha: 0.4),
+                  foregroundColor: Theme.of(context).colorScheme.onPrimary,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(30),
                   ),

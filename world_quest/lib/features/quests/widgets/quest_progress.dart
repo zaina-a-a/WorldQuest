@@ -28,10 +28,10 @@ class QuestProgress extends StatelessWidget {
                   onPressed: onBack,
                   padding: EdgeInsets.zero,
                   constraints: const BoxConstraints(),
-                  icon: const Icon(
+                  icon: Icon(
                     Icons.arrow_back_ios_new,
                     size: 18,
-                    color: AppColors.deepPlum,
+                    color: Theme.of(context).colorScheme.onSurface,
                   ),
                 ),
                 const SizedBox(width: AppTheme.space12),
@@ -41,13 +41,13 @@ class QuestProgress extends StatelessWidget {
                     fontSize: 12,
                     fontWeight: FontWeight.w800,
                     letterSpacing: 1.5,
-                    color: AppColors.deepPlum,
+                    color: Theme.of(context).colorScheme.onSurface,
                   ),
                 ),
                 const Spacer(),
-                const Icon(
+                Icon(
                   Icons.explore_outlined,
-                  color: AppColors.mulberry,
+                  color: Theme.of(context).colorScheme.onSurface,
                   size: 22,
                 ),
               ],
@@ -60,7 +60,7 @@ class QuestProgress extends StatelessWidget {
               'Your adventure awaits.',
               style: GoogleFonts.lato(
                 fontSize: 13,
-                color: AppColors.mutedPlum,
+                color: Theme.of(context).colorScheme.onSurface,
                 fontWeight: FontWeight.w500,
               ),
             ),
@@ -73,7 +73,7 @@ class QuestProgress extends StatelessWidget {
                 fontSize: 36,
                 fontStyle: FontStyle.italic,
                 fontWeight: FontWeight.w700,
-                color: AppColors.mulberry,
+                color: Theme.of(context).colorScheme.onSurface,
               ),
             ),
 
@@ -97,7 +97,7 @@ class QuestProgress extends StatelessWidget {
                     fontSize: 11,
                     fontWeight: FontWeight.w800,
                     letterSpacing: 1.2,
-                    color: AppColors.mutedPlum,
+                    color: Theme.of(context).colorScheme.onSurface,
                   ),
                 ),
                 Text(
@@ -105,7 +105,7 @@ class QuestProgress extends StatelessWidget {
                   style: GoogleFonts.lato(
                     fontSize: 10,
                     fontWeight: FontWeight.w800,
-                    color: AppColors.mulberry,
+                    color: Theme.of(context).colorScheme.onSurface,
                   ),
                 ),
               ],
@@ -134,10 +134,10 @@ class QuestProgress extends StatelessWidget {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Icon(
+                  Icon(
                     Icons.verified_rounded,
                     size: 15,
-                    color: AppColors.mulberry,
+                    color: Theme.of(context).colorScheme.onSurface,
                   ),
                   const SizedBox(width: 6),
                   Flexible(
@@ -146,7 +146,7 @@ class QuestProgress extends StatelessWidget {
                       textAlign: TextAlign.center,
                       style: GoogleFonts.lato(
                         fontSize: 11,
-                        color: AppColors.mutedPlum,
+                        color: Theme.of(context).colorScheme.onSurface,
                       ),
                     ),
                   ),

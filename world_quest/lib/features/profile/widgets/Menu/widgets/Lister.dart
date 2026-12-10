@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:world_quest/core/theme/app_colors.dart';
 
 class Lister extends StatefulWidget {
   const Lister(this.title, this.iconic, {super.key});
@@ -15,7 +14,10 @@ class _ListerState extends State<Lister> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: BoxDecoration(color: AppColors.rosewater),
+      decoration: BoxDecoration(
+        //color: Theme.of(context).colorScheme.surface,
+        borderRadius: BorderRadius.circular(10),
+      ),
       child: ListTile(
         leading: widget.iconic,
         title: Text(widget.title),
@@ -32,11 +34,3 @@ class _ListerState extends State<Lister> {
     );
   }
 }
-/*child: Switch(
-        value: flag,
-        onChanged: (value) {
-          setState(() {
-            flag = true;
-          });
-        },
-      ),*/

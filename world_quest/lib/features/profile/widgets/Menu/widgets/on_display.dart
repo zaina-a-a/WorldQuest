@@ -14,6 +14,7 @@ class OnDisplay extends StatelessWidget {
       children: [
         Expanded(
           child: _displayCard(
+            context: context,
             value: 'assets/images/Ornamental_medallion.png',
             label: 'Quests done',
             textTheme: textTheme,
@@ -24,6 +25,7 @@ class OnDisplay extends StatelessWidget {
 
         Expanded(
           child: _displayCard(
+            context: context,
             value: 'assets/images/Ornamental_medallion.png',
             label: 'Total points',
             textTheme: textTheme,
@@ -33,6 +35,7 @@ class OnDisplay extends StatelessWidget {
         const SizedBox(width: AppTheme.space4),
         Expanded(
           child: _displayCard(
+            context: context,
             value: 'assets/images/Ornamental_medallion.png',
             label: 'Quests done',
             textTheme: textTheme,
@@ -43,6 +46,7 @@ class OnDisplay extends StatelessWidget {
   }
 
   Widget _displayCard({
+    required BuildContext context,
     required String value,
     required String label,
     required TextTheme textTheme,
@@ -50,12 +54,16 @@ class OnDisplay extends StatelessWidget {
     return Container(
       padding: AppTheme.cardPadding,
       decoration: BoxDecoration(
-        color: AppColors.ivory,
+        color: Theme.of(context).colorScheme.surface,
         borderRadius: BorderRadius.circular(AppTheme.radiusSmall),
-        border: Border.all(color: AppColors.cream, width: 1),
+        border: Border.all(
+          //color: Theme.of(context).colorScheme.outline,
+          width: 1,
+        ),
         boxShadow: [
           BoxShadow(
-            color: AppColors.mulberry.withValues(alpha: 0.28),
+            color: Theme.of(context).colorScheme.primary
+                .withValues(alpha: 0.28),
             blurRadius: 3,
             offset: const Offset(2, 2),
           ),
@@ -79,7 +87,7 @@ class OnDisplay extends StatelessWidget {
             style: GoogleFonts.aBeeZee(
               fontSize: 10,
               fontWeight: FontWeight.w300,
-              color: AppColors.mutedPlum,
+              color: Theme.of(context).colorScheme.onSurface,
             ),
           ),
         ],

@@ -57,13 +57,7 @@ class SignIn extends StatelessWidget {
                   const SizedBox(height: 15),
 
                   // PROFILE IMAGE
-                  Center(
-                    child: Icon(
-                      Icons.star_rate_outlined,
-                      size: 107,
-                      color: AppColors.mulberry,
-                    ),
-                  ),
+                  Center(child: Icon(Icons.star_rate_outlined, size: 107)),
 
                   // WELCOME TEXT
                   const Text(

@@ -64,7 +64,9 @@ class _MapScreenState extends State<MapScreen> {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 9),
         decoration: BoxDecoration(
-          color: active ? AppColors.mulberry : AppColors.ivory,
+          color: active
+              ? Theme.of(context).colorScheme.onSurface
+              : Theme.of(context).colorScheme.onSurface.withOpacity(0.5),
           borderRadius: BorderRadius.circular(30),
         ),
         child: Text(
@@ -72,7 +74,9 @@ class _MapScreenState extends State<MapScreen> {
           style: GoogleFonts.lato(
             fontSize: 13,
             fontWeight: FontWeight.w700,
-            color: active ? AppColors.ivory : AppColors.deepPlum,
+            color: active
+                ? Theme.of(context).colorScheme.onSurface
+                : Theme.of(context).colorScheme.onSurface.withOpacity(0.5),
           ),
         ),
       ),
@@ -104,9 +108,8 @@ class _MapScreenState extends State<MapScreen> {
         ],
       ),
       Card(
-        color: AppColors.ivory,
         elevation: 4,
-        shadowColor: AppColors.deepPlum.withValues(alpha: 0.15),
+        shadowColor: Theme.of(context).colorScheme.onSurface.withOpacity(0.15),
         margin: EdgeInsets.zero,
         child: Padding(
           padding: AppTheme.cardPadding,
@@ -155,9 +158,8 @@ class _MapScreenState extends State<MapScreen> {
     };
 
     return Card(
-      color: AppColors.ivory,
       elevation: 3,
-      shadowColor: AppColors.deepPlum.withValues(alpha: 0.15),
+      //      shadowColor: Theme.of(context).colorScheme.onSurface.withOpacity(0.15),
       margin: EdgeInsets.zero,
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -211,7 +213,6 @@ class _MapScreenState extends State<MapScreen> {
       fontSize: size,
       fontWeight: FontWeight.w600,
       fontStyle: FontStyle.italic,
-      color: AppColors.mulberry,
     );
   }
 
@@ -219,7 +220,6 @@ class _MapScreenState extends State<MapScreen> {
     return GoogleFonts.lato(
       fontSize: size,
       fontWeight: bold ? FontWeight.w700 : FontWeight.w400,
-      color: AppColors.deepPlum,
     );
   }
 }

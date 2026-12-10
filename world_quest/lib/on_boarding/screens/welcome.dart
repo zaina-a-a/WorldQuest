@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:world_quest/core/theme/app_colors.dart';
+import 'package:world_quest/core/theme/app_palette.dart';
 import 'package:world_quest/core/theme/app_theme.dart';
 import 'package:world_quest/core/widgets/gradient_background.dart';
 import 'package:world_quest/features/map/map.dart';
@@ -24,26 +25,31 @@ class Welcome extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.center,
                   spacing: AppTheme.space8,
                   children: [
-                    const Icon(
+                    Icon(
                       Icons.explore_outlined,
-                      color: AppColors.mulberry,
+                      color: Theme.of(context).colorScheme.primary,
                       size: 22,
                     ),
                     Text(
                       'world quest',
-                      style: AppTheme.handwrittenAccent.copyWith(fontSize: 26),
+                      style: AppTheme.handwrittenAccent(context.palette)
+                          .copyWith(fontSize: 28),
                     ),
                   ],
                 ),
                 const SizedBox(height: 6),
-                Text('THE CAMPUS IS YOUR WORLD', style: _style(10, true)),
+                Text(
+                  'THE CAMPUS IS YOUR WORLD',
+                  style: _style(context, 10, true),
+                ),
                 const SizedBox(height: 20),
 
                 // ILLUSTRATION
                 Card(
-                  color: AppColors.ivory,
+                  color: Theme.of(context).colorScheme.surface,
                   elevation: 4,
-                  shadowColor: AppColors.deepPlum.withValues(alpha: 0.15),
+                  shadowColor: Theme.of(context).colorScheme.primary
+                      .withValues(alpha: 0.15),
                   clipBehavior: Clip.antiAlias,
                   child: CampusMap(),
                 ),
@@ -53,16 +59,20 @@ class Welcome extends StatelessWidget {
                 Text(
                   'A little curiosity.\nA whole world to find.',
                   textAlign: TextAlign.center,
-                  style: AppTheme.handwrittenAccent.copyWith(fontSize: 34),
+                  style: AppTheme.handwrittenAccent(context.palette)
+                      .copyWith(fontSize: 34),
                 ),
                 const SizedBox(height: 16),
                 Text(
                   'Follow clues, discover campus corners, and\ncollect stories along the way.',
                   textAlign: TextAlign.center,
-                  style: _style(14),
+                  style: _style(context, 14),
                 ),
                 const SizedBox(height: 14),
-                Text('◆  UNIVERSITY OF JORDAN  ◆', style: _style(10, true)),
+                Text(
+                  '◆  UNIVERSITY OF JORDAN  ◆',
+                  style: _style(context, 10, true),
+                ),
                 const Spacer(),
 
                 // BUTTONS
@@ -85,8 +95,8 @@ class Welcome extends StatelessWidget {
                   height: 55,
                   child: ElevatedButton(
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.ivory,
-                      foregroundColor: AppColors.mulberry,
+                      backgroundColor: Theme.of(context).colorScheme.surface,
+                      foregroundColor: Theme.of(context).colorScheme.onSurface,
                     ),
                     onPressed: () {
                       Navigator.push(
@@ -105,11 +115,11 @@ class Welcome extends StatelessWidget {
     );
   }
 
-  TextStyle _style(double size, [bool bold = false]) {
+  TextStyle _style(BuildContext context, double size, [bool bold = false]) {
     return GoogleFonts.lato(
       fontSize: size,
       fontWeight: bold ? FontWeight.w700 : FontWeight.w400,
-      color: AppColors.deepPlum,
+      color: Theme.of(context).colorScheme.onSurface,
     );
   }
 }

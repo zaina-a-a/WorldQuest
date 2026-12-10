@@ -14,6 +14,7 @@ class Stats extends StatelessWidget {
       children: [
         Expanded(
           child: _statCard(
+            context: context,
             value: '7',
             label: 'Quests done',
             textTheme: textTheme,
@@ -24,6 +25,7 @@ class Stats extends StatelessWidget {
 
         Expanded(
           child: _statCard(
+            context: context,
             value: '120',
             label: 'Total points',
             textTheme: textTheme,
@@ -33,6 +35,7 @@ class Stats extends StatelessWidget {
         const SizedBox(width: AppTheme.space4),
         Expanded(
           child: _statCard(
+            context: context,
             value: '3',
             label: 'cards owend',
             textTheme: textTheme,
@@ -43,6 +46,7 @@ class Stats extends StatelessWidget {
   }
 
   Widget _statCard({
+    required BuildContext context,
     required String value,
     required String label,
     required TextTheme textTheme,
@@ -50,7 +54,7 @@ class Stats extends StatelessWidget {
     return Container(
       padding: EdgeInsets.only(top: 0, bottom: 12, left: 5, right: 5),
       decoration: BoxDecoration(
-        color: AppColors.champagne,
+        color: Theme.of(context).colorScheme.surface,
         borderRadius: BorderRadius.circular(AppTheme.radiusSmall),
       ),
       child: Column(
@@ -59,7 +63,7 @@ class Stats extends StatelessWidget {
             value,
             style: GoogleFonts.cormorantGaramond(
               fontSize: 28,
-              color: AppColors.mulberry,
+              color: Theme.of(context).colorScheme.onSurface,
               fontWeight: FontWeight.w500,
             ),
           ),
@@ -70,7 +74,7 @@ class Stats extends StatelessWidget {
             style: GoogleFonts.aBeeZee(
               fontSize: 11,
               fontWeight: FontWeight.w300,
-              color: AppColors.mutedPlum,
+              color: Theme.of(context).colorScheme.onSurface,
             ),
           ),
         ],

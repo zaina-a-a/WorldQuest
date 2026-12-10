@@ -19,13 +19,11 @@ class CollectionTabs extends StatelessWidget {
   Widget build(BuildContext context) {
     return Wrap(
       spacing: AppTheme.space8,
-      children: [
-        for (int i = 0; i < _labels.length; i++) _tab(i),
-      ],
+      children: [for (int i = 0; i < _labels.length; i++) _tab(i, context)],
     );
   }
 
-  Widget _tab(int index) {
+  Widget _tab(int index, BuildContext context) {
     final bool selected = index == selectedIndex;
 
     return ChoiceChip(
@@ -33,14 +31,16 @@ class CollectionTabs extends StatelessWidget {
       selected: selected,
       onSelected: (_) => onChanged(index),
       showCheckmark: false,
-      selectedColor: AppColors.mulberry,
-      backgroundColor: AppColors.ivory,
+      selectedColor: Theme.of(context).colorScheme.primary,
+      backgroundColor: Theme.of(context).colorScheme.surface,
       shape: const StadiumBorder(),
-      side: const BorderSide(color: AppColors.rosewater),
+      side: BorderSide(color: Theme.of(context).colorScheme.outline),
       labelStyle: GoogleFonts.lato(
         fontSize: 12,
         fontWeight: FontWeight.w700,
-        color: selected ? AppColors.ivory : AppColors.deepPlum,
+        color: selected
+            ? Theme.of(context).colorScheme.onPrimary
+            : Theme.of(context).colorScheme.onSurface,
       ),
     );
   }

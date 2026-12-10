@@ -24,14 +24,14 @@ class QuestListCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-      color: AppColors.ivory,
+      color: Theme.of(context).colorScheme.surface,
       elevation: 4,
-      shadowColor: AppColors.deepPlum.withValues(alpha: 0.15),
-      child: _questCard(),
+      shadowColor: Theme.of(context).colorScheme.shadow,
+      child: _questCard(context),
     );
   }
 
-  Widget _questCard() {
+  Widget _questCard(BuildContext context) {
     return Container(
       width: double.infinity,
       padding: AppTheme.cardPadding,
@@ -41,16 +41,16 @@ class QuestListCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              Expanded(child: Text(category, style: _style(10, true))),
-              Text(state, style: _style(11, true)),
+              Expanded(child: Text(category, style: _style(context, 10, true))),
+              Text(state, style: _style(context, 11, true)),
             ],
           ),
-          Text(title, style: _style(20, true)),
-          Text(description, style: _style(13)),
+          Text(title, style: _style(context, 20, true)),
+          Text(description, style: _style(context, 13)),
           Row(
             children: [
-              Expanded(child: Text(facts, style: _style(12))),
-              Text(points, style: _style(13, true)),
+              Expanded(child: Text(facts, style: _style(context, 12))),
+              Text(points, style: _style(context, 13, true)),
             ],
           ),
         ],
@@ -58,11 +58,13 @@ class QuestListCard extends StatelessWidget {
     );
   }
 
-  TextStyle _style(double size, [bool bold = false]) {
+  TextStyle _style(BuildContext context, double size, [bool bold = false]) {
     return GoogleFonts.lato(
       fontSize: size,
       fontWeight: bold ? FontWeight.w700 : FontWeight.w400,
-      color: bold ? AppColors.mulberry : AppColors.mutedPlum,
+      color: bold
+          ? Theme.of(context).colorScheme.primary
+          : Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6),
     );
   }
 }

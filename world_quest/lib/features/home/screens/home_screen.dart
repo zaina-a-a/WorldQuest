@@ -46,7 +46,7 @@ class HomeScreen extends StatelessWidget {
                           style: GoogleFonts.lato(
                             fontSize: 20,
                             fontWeight: FontWeight.w700,
-                            color: AppColors.deepPlum,
+                            color: Theme.of(context).colorScheme.onSurface,
                           ),
                         ),
                       ),
@@ -54,7 +54,8 @@ class HomeScreen extends StatelessWidget {
                         '4 nearby',
                         style: GoogleFonts.lato(
                           fontSize: 12,
-                          color: AppColors.mutedPlum,
+                          color: Theme.of(context).colorScheme.onSurface
+                              .withValues(alpha: 0.6),
                         ),
                       ),
                     ],

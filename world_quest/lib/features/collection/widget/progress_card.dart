@@ -9,7 +9,7 @@ class ProgressCard extends StatelessWidget {
   final String? subtitle;
   final String progressLabel;
   final double progress; // 0.0 to 1.0
-  final Color color;
+  final Color? color;
   final double titleSize;
 
   const ProgressCard({
@@ -18,26 +18,28 @@ class ProgressCard extends StatelessWidget {
     this.subtitle,
     required this.progressLabel,
     required this.progress,
-    this.color = AppColors.ivory,
+    this.color,
     this.titleSize = 16,
   });
 
   @override
   Widget build(BuildContext context) {
+    final cardColor = color ?? Theme.of(context).colorScheme.primary;
     return Card(
-      color: color,
+      color: cardColor,
       elevation: 4,
-      shadowColor: AppColors.deepPlum.withValues(alpha: 0.15),
-      child: _progressCard(),
+      shadowColor: Theme.of(context).colorScheme.primary
+          .withValues(alpha: 0.15),
+      child: _progressCard(context, cardColor),
     );
   }
 
-  Widget _progressCard() {
+  Widget _progressCard(BuildContext context, Color cardColor) {
     return Container(
       width: double.infinity,
       padding: AppTheme.cardPadding,
       decoration: BoxDecoration(
-        color: color,
+        color: cardColor,
         borderRadius: BorderRadius.circular(AppTheme.radiusLarge),
       ),
       child: Column(
@@ -48,28 +50,35 @@ class ProgressCard extends StatelessWidget {
             style: GoogleFonts.lato(
               fontSize: titleSize,
               fontWeight: FontWeight.w700,
-              color: AppColors.deepPlum,
+              color: Theme.of(context).colorScheme.onPrimary,
             ),
           ),
           if (subtitle != null) ...[
             const SizedBox(height: AppTheme.space8),
             Text(
               subtitle!,
-              style: GoogleFonts.lato(fontSize: 12, color: AppColors.mutedPlum),
+              style: GoogleFonts.lato(
+                fontSize: 12,
+                color: Theme.of(context).colorScheme.onPrimary.withOpacity(0.6),
+              ),
             ),
           ],
           const SizedBox(height: AppTheme.space12),
           Text(
             progressLabel,
-            style: GoogleFonts.lato(fontSize: 11, color: AppColors.mutedPlum),
+            style: GoogleFonts.lato(
+              fontSize: 11,
+              color: Theme.of(context).colorScheme.onPrimary.withOpacity(0.6),
+            ),
           ),
           const SizedBox(height: AppTheme.space8),
           LinearProgressIndicator(
             value: progress,
             minHeight: 4,
             borderRadius: BorderRadius.circular(AppTheme.radiusSmall),
-            color: AppColors.mulberry,
-            backgroundColor: AppColors.rosewater,
+            color: Theme.of(context).colorScheme.onPrimary,
+            backgroundColor: Theme.of(context).colorScheme.onPrimary
+                .withOpacity(0.3),
           ),
         ],
       ),

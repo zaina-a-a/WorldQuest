@@ -15,25 +15,27 @@ class TitleCard extends StatelessWidget {
     this.equipped = false,
   });
 
-  Color get _color => equipped ? AppColors.champagne : AppColors.ivory;
+  Color _color(BuildContext context) => equipped
+      ? Theme.of(context).colorScheme.secondary
+      : Theme.of(context).colorScheme.surface;
 
   @override
   Widget build(BuildContext context) {
     return Card(
-      color: _color,
+      color: _color(context),
       elevation: 4,
-      shadowColor: AppColors.deepPlum.withValues(alpha: 0.15),
-      child: _titleCard(),
+      shadowColor: Theme.of(context).colorScheme.primary.withOpacity(0.15),
+      child: _titleCard(context),
     );
   }
 
-  Widget _titleCard() {
+  Widget _titleCard(BuildContext context) {
     return Container(
       width: double.infinity,
       padding: AppTheme.cardPadding,
       decoration: BoxDecoration(
-        color: _color,
-        borderRadius: BorderRadius.circular(AppTheme.radiusLarge),
+        color: _color(context),
+        borderRadius: BorderRadius.circular(AppTheme.radiusMedium),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -43,7 +45,8 @@ class TitleCard extends StatelessWidget {
               Icon(
                 equipped ? Icons.auto_awesome_outlined : Icons.spa_outlined,
                 size: 18,
-                color: AppColors.mulberry,
+                color: Theme.of(context).colorScheme.onSurface
+                    .withOpacity(equipped ? 1 : 0.4),
               ),
               const SizedBox(width: AppTheme.space8),
               Expanded(
@@ -52,7 +55,7 @@ class TitleCard extends StatelessWidget {
                   style: GoogleFonts.lato(
                     fontSize: 16,
                     fontWeight: FontWeight.w700,
-                    color: AppColors.deepPlum,
+                    color: Theme.of(context).colorScheme.onSurface,
                   ),
                 ),
               ),
@@ -61,7 +64,11 @@ class TitleCard extends StatelessWidget {
           const SizedBox(height: AppTheme.space12),
           Text(
             label,
-            style: GoogleFonts.lato(fontSize: 12, color: AppColors.mutedPlum),
+            style: GoogleFonts.lato(
+              fontSize: 12,
+              color: Theme.of(context).colorScheme.onSurface
+                  .withValues(alpha: 0.7),
+            ),
           ),
         ],
       ),

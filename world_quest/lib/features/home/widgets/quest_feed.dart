@@ -56,8 +56,9 @@ class _QuestFeedState extends State<QuestFeed> {
   @override
   Widget build(BuildContext context) {
     // "Interests" matches categories starting with "INTEREST".
-    final String prefix =
-        _selected == 'Interests' ? 'INTEREST' : _selected.toUpperCase();
+    final String prefix = _selected == 'Interests'
+        ? 'INTEREST'
+        : _selected.toUpperCase();
     final visible = _quests.where(
       (q) => _selected == 'All' || q.category.startsWith(prefix),
     );
@@ -75,16 +76,17 @@ class _QuestFeedState extends State<QuestFeed> {
                 selected: filter == _selected,
                 onSelected: (_) => setState(() => _selected = filter),
                 showCheckmark: false,
-                selectedColor: AppColors.mulberry,
-                backgroundColor: AppColors.ivory,
+                selectedColor: Theme.of(context).colorScheme.primary,
+                backgroundColor: Theme.of(context).colorScheme.surface,
                 shape: const StadiumBorder(),
-                side: const BorderSide(color: AppColors.rosewater),
+                side: BorderSide(color: Theme.of(context).colorScheme.primary),
                 labelStyle: GoogleFonts.lato(
                   fontSize: 13,
                   fontWeight: FontWeight.w700,
                   color: filter == _selected
-                      ? AppColors.ivory
-                      : AppColors.mulberry,
+                      ? Theme.of(context).colorScheme.onSurface
+                      : Theme.of(context).colorScheme.onSurface
+                            .withValues(alpha: 0.6),
                 ),
               ),
           ],

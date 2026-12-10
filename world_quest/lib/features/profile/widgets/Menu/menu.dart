@@ -12,7 +12,7 @@ class Menu extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-      color: AppColors.ivory,
+      color: Theme.of(context).colorScheme.surface,
 
       child: Padding(
         padding: AppTheme.cardPadding,
@@ -40,12 +40,16 @@ class Menu extends StatelessWidget {
               padding: EdgeInsets.all(20),
               margin: EdgeInsets.only(top: 10, bottom: 10),
               decoration: BoxDecoration(
-                color: AppColors.ivory,
+                color: Theme.of(context).colorScheme.surface,
                 borderRadius: BorderRadius.circular(AppTheme.radiusSmall),
-                border: Border.all(color: AppColors.rosewater, width: 1),
+                border: Border.all(
+                  color: Theme.of(context).colorScheme.outline,
+                  width: 1,
+                ),
                 boxShadow: [
                   BoxShadow(
-                    color: AppColors.deepPlum.withValues(alpha: 0.24),
+                    color: Theme.of(context).colorScheme.primary
+                        .withValues(alpha: 0.24),
                     blurRadius: 2,
                     offset: const Offset(2, 2),
                   ),
@@ -62,7 +66,7 @@ class Menu extends StatelessWidget {
                     style: GoogleFonts.aBeeZee(
                       fontSize: 14,
                       fontWeight: FontWeight.w700,
-                      color: AppColors.mulberry,
+                      color: Theme.of(context).colorScheme.onSurface,
                     ),
                   ),
                 ],
@@ -94,7 +98,10 @@ class Menu extends StatelessWidget {
             Text(
               'Your profile never shares your live location.',
               textAlign: TextAlign.center,
-              style: GoogleFonts.lato(fontSize: 9.5, color: AppColors.mulberry),
+              style: GoogleFonts.lato(
+                fontSize: 9.5,
+                color: Theme.of(context).colorScheme.onTertiaryFixedVariant,
+              ),
             ),
           ],
         ),
