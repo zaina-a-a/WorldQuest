@@ -67,61 +67,76 @@ class AppPalette extends ThemeExtension<AppPalette> {
     gradientEnd: AppColorsRose.cream,
   );
 
-  /// Sage + forest green (Figma: "Botanical").
+  /// Muted sage, eucalyptus and warm ivory.
   static const AppPalette botanical = AppPalette(
     id: 'botanical',
     name: 'Botanical',
     brightness: Brightness.light,
-    primary: Color(0xFF2F5D46),
-    onPrimary: Color(0xFFFBF8EE),
-    background: Color(0xFFFBFAF2),
-    surface: Color(0xFFFBFAF2),
-    card: Color(0xFFF1F3E4),
-    tint: Color(0xFFDCE6D8),
-    accent: Color(0xFF8FAE92),
-    textStrong: Color(0xFF1F3D2E),
-    ink: Color(0xFF26332B),
-    textMuted: Color(0xFF66786C),
-    gradientStart: Color(0xFF2F5D46),
-    gradientEnd: Color(0xFFF1F3E4),
+
+    primary: Color(0xFF526B58),
+    onPrimary: Color(0xFFFFFFFF),
+
+    background: Color(0xFFF4F5EF),
+    surface: Color(0xFFFAFAF6),
+    card: Color(0xFFE8ECE2),
+
+    tint: Color(0xFFD8E0D4),
+    accent: Color(0xFF879985),
+
+    textStrong: Color(0xFF263B2D),
+    ink: Color(0xFF344238),
+    textMuted: Color(0xFF59675D),
+
+    gradientStart: Color(0xFF526B58),
+    gradientEnd: Color(0xFFE8ECE2),
   );
 
-  /// Midnight navy + gold (Figma: "Celestial"). The only dark theme.
+  /// Midnight charcoal with a subtle lavender atmosphere.
   static const AppPalette celestial = AppPalette(
     id: 'celestial',
     name: 'Celestial',
     brightness: Brightness.dark,
-    primary: Color(0xFFD9B65D),
-    onPrimary: Color(0xFF0F1830),
-    background: Color(0xFF0F1830),
-    surface: Color(0xFF152042),
-    card: Color(0xFF1B2748),
-    tint: Color(0xFF243257),
-    accent: Color(0xFF9C8650),
-    textStrong: Color(0xFFF3E9CC),
-    ink: Color(0xFFEDE8DA),
-    textMuted: Color(0xFF9AA4BF),
-    gradientStart: Color(0xFF2A3B73),
-    gradientEnd: Color(0xFF0F1830),
+
+    primary: Color(0xFFB9B5E5),
+    onPrimary: Color(0xFF171727),
+
+    background: Color(0xFF11131D),
+    surface: Color(0xFF1A1C29),
+    card: Color(0xFF222536),
+
+    tint: Color(0xFF34364A),
+    accent: Color(0xFFA9A6D5),
+
+    textStrong: Color(0xFFE8E4FF),
+    ink: Color(0xFFE6E4F0),
+    textMuted: Color(0xFFB0AEC4),
+
+    gradientStart: Color(0xFF292A40),
+    gradientEnd: Color(0xFF11131D),
   );
 
-  /// Cobalt + coral on peach (Figma: "Graphic").
+  /// Soft sky blue, misty blue-grey and cool white.
   static const AppPalette graphic = AppPalette(
     id: 'graphic',
-    name: 'Graphic',
+    name: 'Sky',
     brightness: Brightness.light,
-    primary: Color(0xFF2B4FD0),
-    onPrimary: Color(0xFFFFFDFB),
-    background: Color(0xFFFFFAF6),
-    surface: Color(0xFFFFFDFB),
-    card: Color(0xFFFFF1E8),
-    tint: Color(0xFFF6DCCB),
-    accent: Color(0xFFF08A6A),
-    textStrong: Color(0xFF1A2A6C),
-    ink: Color(0xFF1B1F3A),
-    textMuted: Color(0xFF6B6F8E),
-    gradientStart: Color(0xFF2B4FD0),
-    gradientEnd: Color(0xFFFBEDE4),
+
+    primary: Color(0xFF526F88),
+    onPrimary: Color(0xFFFFFFFF),
+
+    background: Color(0xFFF1F5F8),
+    surface: Color(0xFFFAFCFE),
+    card: Color(0xFFE5EDF3),
+
+    tint: Color(0xFFD3E1EB),
+    accent: Color(0xFF829DB2),
+
+    textStrong: Color(0xFF293F52),
+    ink: Color(0xFF354B5D),
+    textMuted: Color(0xFF586F80),
+
+    gradientStart: Color(0xFF829DB2),
+    gradientEnd: Color(0xFFF1F5F8),
   );
 
   /// Order here = order in the picker.

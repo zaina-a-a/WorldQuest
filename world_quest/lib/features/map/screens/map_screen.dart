@@ -75,7 +75,7 @@ class _MapScreenState extends State<MapScreen> {
             fontSize: 13,
             fontWeight: FontWeight.w700,
             color: active
-                ? Theme.of(context).colorScheme.onSurface
+                ? Theme.of(context).colorScheme.surface
                 : Theme.of(context).colorScheme.onSurface.withOpacity(0.5),
           ),
         ),

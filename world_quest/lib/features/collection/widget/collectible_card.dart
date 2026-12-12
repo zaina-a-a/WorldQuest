@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:world_quest/core/theme/app_colors.dart';
 import 'package:world_quest/core/theme/app_theme.dart';
 
 class CollectibleCard extends StatelessWidget {
@@ -24,7 +23,7 @@ class CollectibleCard extends StatelessWidget {
   });
 
   Color _color(BuildContext context) => owned
-      ? Theme.of(context).colorScheme.primary
+      ? Theme.of(context).colorScheme.secondary
       : Theme.of(context).colorScheme.surface;
 
   @override
@@ -72,7 +71,8 @@ class CollectibleCard extends StatelessWidget {
             style: GoogleFonts.lato(
               fontSize: 13,
               fontWeight: FontWeight.w700,
-              color: Theme.of(context).colorScheme.onSurface,
+              color: Theme.of(context).colorScheme.onSurface
+                  .withOpacity(owned ? 1 : 0.6),
             ),
           ),
           const SizedBox(height: AppTheme.space8),
@@ -86,8 +86,7 @@ class CollectibleCard extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: GoogleFonts.lato(
                     fontSize: 10,
-                    color: Theme.of(context).colorScheme.onSurface
-                        .withOpacity(0.6),
+                    color: Theme.of(context).colorScheme.onSurface,
                   ),
                 ),
               ),
@@ -106,7 +105,7 @@ class CollectibleCard extends StatelessWidget {
         Text(
           'A',
           style: GoogleFonts.cormorantGaramond(
-            fontSize: 16,
+            fontSize: 18,
             height: 1,
             color: suitColor,
           ),

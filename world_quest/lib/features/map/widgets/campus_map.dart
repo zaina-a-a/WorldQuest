@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
-import 'package:world_quest/core/theme/app_colors.dart';
 import 'package:world_quest/features/map/data/map_quests.dart';
 
 class CampusMap extends StatelessWidget {
