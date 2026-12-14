@@ -1,5 +1,5 @@
 // USER INFO (temporary storage until we have a database)
-class UserInfo {
+class UserData {
   // FROM SIGN UP
   static String userName = '';
   static String profileName = '';

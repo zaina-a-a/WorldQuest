@@ -1,15 +1,9 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:world_quest/core/theme/app_colors.dart';
 import 'package:world_quest/core/data/user_data.dart';
 import 'package:world_quest/core/widgets/gradient_background.dart';
 import 'package:world_quest/on_boarding/screens/sign_in.dart';
 import 'package:world_quest/features/profile/screens/profile_screen.dart';
-
-import '../../core/theme/app_theme.dart';
-
-// GLOBAL SCAFFOLD MESSENGER KEY
-//final GlobalKey<ScaffoldMessengerState> messengerKey =
-//  GlobalKey<ScaffoldMessengerState>();
 
 // CONTROLLERS
 final TextEditingController userName = TextEditingController();
@@ -156,22 +150,31 @@ class SignUp extends StatelessWidget {
                         showError("Passwords do not match!");
                         return;
                       }
-                      UserInfo.userName = userName.text.trim();
-                      UserInfo.email = emailCon.text.trim();
+                      UserData.userName = userName.text.trim();
+                      UserData.email = emailCon.text.trim();
                       // NAVIGATE TO MAIN APP
-                      Navigator.push(
+                      /* Navigator.push(
                         context,
                         MaterialPageRoute(builder: (context) => MainProfile()),
-                      );
+                      );*/
                     },
                     child: const Text('Sign up'),
                   ),
                   TextButton(
-                    onPressed: () {
-                      Navigator.push(
+                    onPressed: () async {
+                      try {
+                        await FirebaseAuth.instance
+                            .createUserWithEmailAndPassword(
+                              email: emailCon.text.trim(),
+                              password: passWordCon.text.trim(),
+                            );
+                      } catch (e) {
+                        showError(e.toString());
+                      }
+                      /*Navigator.push(
                         context,
                         MaterialPageRoute(builder: (context) => SignIn()),
-                      );
+                      );*/
                     },
                     child: const Text('sign in'),
                   ),

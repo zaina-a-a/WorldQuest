@@ -90,7 +90,7 @@ Widget inputUserMajor(BuildContext context) {
   return appDropdown(
     hint: 'Select your major',
     options: majors,
-    onSelected: (value) => UserInfo.major = value ?? '',
+    onSelected: (value) => UserData.major = value ?? '',
   );
 }
 
@@ -183,7 +183,7 @@ class SetUp extends StatelessWidget {
                     height: 55,
                     child: ElevatedButton(
                       onPressed: () {
-                        UserInfo.profileName = userName.text;
+                        UserData.profileName = userName.text;
                         Navigator.push(
                           context,
                           MaterialPageRoute(

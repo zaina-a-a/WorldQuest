@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:world_quest/core/data/user_data.dart';
 import 'package:world_quest/core/theme/app_palette.dart';
 
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_theme.dart';
 
 class ProfileInfo extends StatelessWidget {
@@ -17,9 +16,9 @@ class ProfileInfo extends StatelessWidget {
       children: [
         // Handwritten Name (Caveat)
         Text(
-          UserInfo.profileName.isNotEmpty
-              ? UserInfo.profileName
-              : UserInfo.userName,
+          UserData.profileName.isNotEmpty
+              ? UserData.profileName
+              : UserData.userName,
           style: AppTheme.handwrittenAccent(context.palette)
               .copyWith(fontSize: 40),
         ),
@@ -27,7 +26,7 @@ class ProfileInfo extends StatelessWidget {
 
         // Major / Department
         Text(
-          UserInfo.major,
+          UserData.major,
           style: textTheme.bodyLarge?.copyWith(
             color: Theme.of(context).colorScheme.onSurface
                 .withValues(alpha: 0.5),

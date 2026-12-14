@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:world_quest/core/theme/app_colors.dart';
 import 'package:world_quest/core/theme/app_theme.dart';
 import 'package:world_quest/core/data/user_data.dart';
 
@@ -33,7 +32,7 @@ class _InterestsState extends State<Interests> {
       spacing: AppTheme.space8,
       runSpacing: AppTheme.space8,
       children: interests.map((interest) {
-        final isSelected = UserInfo.interests.contains(interest);
+        final isSelected = UserData.interests.contains(interest);
 
         return FilterChip(
           label: Text(
@@ -44,9 +43,9 @@ class _InterestsState extends State<Interests> {
           onSelected: (selected) {
             setState(() {
               if (selected) {
-                UserInfo.interests.add(interest);
+                UserData.interests.add(interest);
               } else {
-                UserInfo.interests.remove(interest);
+                UserData.interests.remove(interest);
               }
             });
           },

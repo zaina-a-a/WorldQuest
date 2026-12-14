@@ -29,9 +29,9 @@ class HomeHeader extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    UserInfo.profileName.isNotEmpty
-                        ? UserInfo.profileName
-                        : UserInfo.userName,
+                    UserData.profileName.isNotEmpty
+                        ? UserData.profileName
+                        : UserData.userName,
                     style: AppTheme.handwrittenAccent(context.palette)
                         .copyWith(fontSize: 34),
                   ),
