@@ -121,7 +121,7 @@ class SignUp extends StatelessWidget {
 
                   // SIGN UP BUTTON
                   ElevatedButton(
-                    onPressed: () {
+                    onPressed: () async {
                       // USERNAME VALIDATION
                       if (userName.text.trim().length < 3) {
                         showError("Username must be at least 3 characters!");
@@ -150,31 +150,34 @@ class SignUp extends StatelessWidget {
                         showError("Passwords do not match!");
                         return;
                       }
-                      UserData.userName = userName.text.trim();
-                      UserData.email = emailCon.text.trim();
-                      // NAVIGATE TO MAIN APP
-                      /* Navigator.push(
-                        context,
-                        MaterialPageRoute(builder: (context) => MainProfile()),
-                      );*/
-                    },
-                    child: const Text('Sign up'),
-                  ),
-                  TextButton(
-                    onPressed: () async {
                       try {
                         await FirebaseAuth.instance
                             .createUserWithEmailAndPassword(
                               email: emailCon.text.trim(),
-                              password: passWordCon.text.trim(),
+                              password: passWordCon.text,
                             );
+                        UserData.userName = userName.text.trim();
+                        UserData.email = emailCon.text.trim();
+
+                        if (!context.mounted) return;
+                        Navigator.pushReplacement(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => MainProfile(),
+                          ),
+                        );
                       } catch (e) {
                         showError(e.toString());
                       }
-                      /*Navigator.push(
+                    },
+                    child: const Text('Sign up'),
+                  ),
+                  TextButton(
+                    onPressed: () {
+                      Navigator.push(
                         context,
                         MaterialPageRoute(builder: (context) => SignIn()),
-                      );*/
+                      );
                     },
                     child: const Text('sign in'),
                   ),

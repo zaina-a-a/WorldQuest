@@ -1,18 +1,18 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:world_quest/core/theme/app_colors.dart';
 import 'package:world_quest/on_boarding/screens/set_up.dart';
 import 'package:world_quest/on_boarding/screens/sign_up.dart';
 import 'package:world_quest/features/profile/screens/profile_screen.dart';
 import 'package:world_quest/core/widgets/gradient_background.dart';
 
-// USERNAME INPUT
-Widget inputUserName() {
+// EMAIL INPUT
+Widget inputUserEmail() {
   return TextField(
-    controller: userName,
-    keyboardType: TextInputType.name,
-    decoration: InputDecoration(
-      hintText: 'Enter your username',
-      labelText: 'Username',
+    controller: emailCon,
+    keyboardType: TextInputType.emailAddress,
+    decoration: const InputDecoration(
+      hintText: 'Enter your Email',
+      labelText: 'Email',
       filled: true,
     ),
   );
@@ -33,7 +33,7 @@ Widget inputPass() {
 }
 
 // CONTROLLERS
-final TextEditingController userName = TextEditingController();
+final TextEditingController emailCon = TextEditingController();
 final TextEditingController passWordCon = TextEditingController();
 
 class SignIn extends StatelessWidget {
@@ -72,7 +72,7 @@ class SignIn extends StatelessWidget {
                   const Text('Sign in to continue your journey'),
 
                   // INPUT FIELDS
-                  inputUserName(),
+                  inputUserEmail(),
                   inputPass(),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -80,18 +80,26 @@ class SignIn extends StatelessWidget {
                     spacing: 10,
                     children: [
                       ElevatedButton(
-                        onPressed: () {
-                          print(userName.text);
-                          if (passWordCon.text.length < 8) {
-                            print("Password is too short!");
-                            return;
+                        onPressed: () async {
+                          try {
+                            await FirebaseAuth.instance
+                                .signInWithEmailAndPassword(
+                                  email: emailCon.text.trim(),
+                                  password: passWordCon.text,
+                                );
+                            if (!context.mounted) return;
+                            Navigator.pushReplacement(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => MainProfile(),
+                              ),
+                            );
+                          } catch (e) {
+                            if (!context.mounted) return;
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(content: Text(e.toString())),
+                            );
                           }
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => MainProfile(),
-                            ),
-                          );
                         },
                         child: const Text(
                           'Sign in',
@@ -118,8 +126,19 @@ class SignIn extends StatelessWidget {
 
                   // FORGOT PASSWORD
                   TextButton(
-                    onPressed: () {
-                      print("HELLO");
+                    onPressed: () async {
+                      String message =
+                          'If that email has an account, a reset link was sent.';
+                      try {
+                        await FirebaseAuth.instance.sendPasswordResetEmail(
+                          email: emailCon.text.trim(),
+                        );
+                      } catch (e) {
+                        message = e.toString();
+                      }
+                      if (!context.mounted) return;
+                      ScaffoldMessenger.of(context)
+                          .showSnackBar(SnackBar(content: Text(message)));
                     },
                     child: const Text('Forgot my password?'),
                   ),
