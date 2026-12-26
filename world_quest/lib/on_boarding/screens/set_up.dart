@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
+import 'package:world_quest/core/providers/profile_provider.dart';
 import 'package:world_quest/core/theme/app_colors.dart';
 import 'package:world_quest/core/theme/app_palette.dart';
 import 'package:world_quest/core/theme/app_theme.dart';
@@ -90,14 +92,44 @@ Widget inputUserMajor(BuildContext context) {
   return appDropdown(
     hint: 'Select your major',
     options: majors,
+    initialSelection: UserData.major.isEmpty ? null : UserData.major,
     onSelected: (value) => UserData.major = value ?? '',
   );
 }
 
 final TextEditingController userName = TextEditingController();
 
-class SetUp extends StatelessWidget {
+class SetUp extends StatefulWidget {
   const SetUp({super.key});
+
+  @override
+  State<SetUp> createState() => _SetUpState();
+}
+
+class _SetUpState extends State<SetUp> {
+  late Map<String, bool> questPrefs;
+
+  @override
+  void initState() {
+    super.initState();
+    // Start the form with what is already saved.
+    final profile = context.read<ProfileProvider>();
+    userName.text = profile.name;
+    UserData.major = profile.major;
+    questPrefs = Map.of(profile.questPrefs);
+    UserData.interests
+      ..clear()
+      ..addAll(profile.interests);
+  }
+
+  Widget _questSwitch(String key, String title, IconData icon) {
+    return Lister(
+      title,
+      Icon(icon),
+      value: questPrefs[key] ?? false,
+      onChanged: (value) => setState(() => questPrefs[key] = value),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -169,9 +201,9 @@ class SetUp extends StatelessWidget {
                   ),
                   Interests(),
                   // 4. Clickable Menu Items
-                  Lister("Major quests", Icon(Icons.book_outlined)),
-                  Lister("Intrest quests", Icon(Icons.face)),
-                  Lister("General quests", Icon(Icons.hub_rounded)),
+                  _questSwitch('major', 'Major quests', Icons.book_outlined),
+                  _questSwitch('interest', 'Interest quests', Icons.face),
+                  _questSwitch('general', 'General quests', Icons.hub_rounded),
                   ListTile(
                     leading: const Icon(Icons.palette_outlined),
                     title: const Text('Theme'),
@@ -182,14 +214,31 @@ class SetUp extends StatelessWidget {
                     width: double.infinity,
                     height: 55,
                     child: ElevatedButton(
-                      onPressed: () {
-                        UserData.profileName = userName.text;
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => MainProfile(),
-                          ),
-                        );
+                      onPressed: () async {
+                        try {
+                          await context.read<ProfileProvider>().save(
+                            name: userName.text,
+                            major: UserData.major,
+                            questPrefs: questPrefs,
+                            interests: UserData.interests.toList(),
+                          );
+                          if (!context.mounted) return;
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => const MainProfile(),
+                            ),
+                          );
+                        } catch (e) {
+                          if (!context.mounted) return;
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                              content: Text(
+                                'Could not save. Are you signed in?',
+                              ),
+                            ),
+                          );
+                        }
                       },
                       child: Text("Let's explore"),
                     ),

@@ -5,7 +5,17 @@ import 'app_palette.dart';
 import 'app_theme.dart';
 
 /// Holds the selected palette and remembers it between launches.
-///
+
+String cardThemeName(String paletteId) {
+  return switch (paletteId) {
+    'botanical' => 'Botanical',
+    'celestial' => 'Celestial',
+    'rose' => 'Rose',
+    'sky' => 'Sky',
+    _ => 'Rose', // if nothing matches
+  };
+}
+
 /// pubspec.yaml needs:  shared_preferences: ^2.2.0
 class ThemeController extends ChangeNotifier {
   ThemeController._(this._palette);

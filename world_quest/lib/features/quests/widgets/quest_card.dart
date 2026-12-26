@@ -4,7 +4,6 @@ import 'package:world_quest/features/home/screens/home_screen.dart';
 
 import 'quest_info_cards.dart';
 import '../../../../../core/theme/app_theme.dart';
-import '../../../../../core/theme/app_colors.dart';
 
 class QuestCard extends StatelessWidget {
   const QuestCard({super.key});

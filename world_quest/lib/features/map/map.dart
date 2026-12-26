@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:world_quest/core/theme/app_colors.dart';
-import 'package:world_quest/features/quests/screens/quest_screen.dart';
+import 'package:world_quest/features/quests/data/quest_screen.dart';
 
 class MapPin {
   final String name;

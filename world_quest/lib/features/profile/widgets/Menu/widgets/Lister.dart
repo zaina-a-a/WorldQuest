@@ -1,36 +1,25 @@
 import 'package:flutter/material.dart';
 
-class Lister extends StatefulWidget {
-  const Lister(this.title, this.iconic, {super.key});
+class Lister extends StatelessWidget {
+  const Lister(
+    this.title,
+    this.iconic, {
+    super.key,
+    required this.value,
+    required this.onChanged,
+  });
 
   final String title;
   final Icon iconic;
-  @override
-  State<Lister> createState() => _ListerState();
-}
+  final bool value;
+  final ValueChanged<bool> onChanged;
 
-class _ListerState extends State<Lister> {
-  bool flag = false;
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        //color: Theme.of(context).colorScheme.surface,
-        borderRadius: BorderRadius.circular(10),
-      ),
-      child: ListTile(
-        leading: widget.iconic,
-        title: Text(widget.title),
-        trailing: Switch(
-          value: flag,
-          onChanged: (value) {
-            setState(() {
-              flag = !flag;
-            });
-          },
-        ),
-        // isThreeLine: true,
-      ),
+    return ListTile(
+      leading: iconic,
+      title: Text(title),
+      trailing: Switch(value: value, onChanged: onChanged),
     );
   }
 }

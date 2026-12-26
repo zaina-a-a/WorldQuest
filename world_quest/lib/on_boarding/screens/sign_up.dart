@@ -1,3 +1,4 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:world_quest/core/data/user_data.dart';
@@ -66,18 +67,31 @@ Widget inputConfirmPass() {
 }
 
 // SHOW ERROR SNACKBAR
-void showError(String message) {
-  // messengerKey.currentState
-  //   ?..clearSnackBars()
-  //   ..showSnackBar(
-  //     SnackBar(
-  //       content: Text(message),
-  //       backgroundColor: Theme.of(messengerKey.currentContext!)
-  //           .colorScheme
-  //           .error,
-  //       duration: const Duration(seconds: 3),
-  //     ),
-  //   );
+void showError(BuildContext context, String message) {
+  ScaffoldMessenger.of(context)
+    ..clearSnackBars()
+    ..showSnackBar(
+      SnackBar(
+        content: Text(message),
+        backgroundColor: Theme.of(context).colorScheme.error,
+      ),
+    );
+}
+
+// FRIENDLY FIREBASE MESSAGES
+String authMessage(FirebaseAuthException e) {
+  switch (e.code) {
+    case 'email-already-in-use':
+      return 'That email already has an account. Try signing in.';
+    case 'invalid-email':
+      return 'Invalid email!';
+    case 'weak-password':
+      return 'Please choose a stronger password.';
+    case 'network-request-failed':
+      return 'No connection. Check your internet and try again.';
+    default:
+      return e.message ?? 'Sign up failed. Please try again.';
+  }
 }
 
 // MAIN
@@ -124,7 +138,10 @@ class SignUp extends StatelessWidget {
                     onPressed: () async {
                       // USERNAME VALIDATION
                       if (userName.text.trim().length < 3) {
-                        showError("Username must be at least 3 characters!");
+                        showError(
+                          context,
+                          "Username must be at least 3 characters!",
+                        );
                         return;
                       }
 
@@ -132,7 +149,7 @@ class SignUp extends StatelessWidget {
                       if (!RegExp(
                         r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$',
                       ).hasMatch(emailCon.text.trim())) {
-                        showError("Invalid email!");
+                        showError(context, "Invalid email!");
                         return;
                       }
 
@@ -140,6 +157,7 @@ class SignUp extends StatelessWidget {
                       if (!RegExp(r'^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$')
                           .hasMatch(passWordCon.text)) {
                         showError(
+                          context,
                           "Password must contain 8 characters, uppercase, lowercase and a number!",
                         );
                         return;
@@ -147,7 +165,7 @@ class SignUp extends StatelessWidget {
 
                       // CONFIRM PASSWORD VALIDATION
                       if (passWordCon.text != confirmPassCon.text) {
-                        showError("Passwords do not match!");
+                        showError(context, "Passwords do not match!");
                         return;
                       }
                       try {
@@ -156,8 +174,12 @@ class SignUp extends StatelessWidget {
                               email: emailCon.text.trim(),
                               password: passWordCon.text,
                             );
-                        UserData.userName = userName.text.trim();
-                        UserData.email = emailCon.text.trim();
+                        await FirebaseFirestore.instance
+                            .collection('users')
+                            .doc(FirebaseAuth.instance.currentUser!.uid)
+                            .set({
+                              'name': userName.text.trim(),
+                            }, SetOptions(merge: true));
 
                         if (!context.mounted) return;
                         Navigator.pushReplacement(
@@ -166,8 +188,12 @@ class SignUp extends StatelessWidget {
                             builder: (context) => MainProfile(),
                           ),
                         );
+                      } on FirebaseAuthException catch (e) {
+                        if (!context.mounted) return;
+                        showError(context, authMessage(e));
                       } catch (e) {
-                        showError(e.toString());
+                        if (!context.mounted) return;
+                        showError(context, 'Something went wrong: $e');
                       }
                     },
                     child: const Text('Sign up'),

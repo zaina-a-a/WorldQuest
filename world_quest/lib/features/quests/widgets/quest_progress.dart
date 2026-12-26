@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-
-import 'package:world_quest/core/theme/app_colors.dart';
 import 'package:world_quest/core/theme/app_theme.dart';
-import 'package:world_quest/features/quests/widgets/quest_clue.dart';
+import 'package:world_quest/features/quests/data/quest_clue.dart';
 
 class QuestProgress extends StatelessWidget {
   final VoidCallback? onBack;
-  final VoidCallback? onSubmitAnswer;
+  final ValueChanged<int>? onSubmitAnswer;
 
   const QuestProgress({super.key, this.onBack, this.onSubmitAnswer});
 

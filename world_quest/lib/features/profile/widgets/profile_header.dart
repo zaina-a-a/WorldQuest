@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:world_quest/on_boarding/screens/set_up.dart';
+import 'package:provider/provider.dart';
+import 'package:world_quest/core/providers/profile_provider.dart';
 
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_theme.dart';
 import 'profile_avatar.dart';
 import 'profile_info.dart';
@@ -30,17 +30,34 @@ class ProfileHeader extends StatelessWidget {
                 ),
               ),
             ),
+
             IconButton(
               onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => const SetUp()),
+                final profile = context.read<ProfileProvider>();
+                showModalBottomSheet(
+                  context: context,
+                  builder: (sheet) => SafeArea(
+                    child: ListView(
+                      shrinkWrap: true,
+                      children: [
+                        for (final folder in profile.ownedCards)
+                          ListTile(
+                            title: Text(folder.replaceAll('_', ' ')),
+                            trailing: profile.backgroundCard == folder
+                                ? const Icon(Icons.check)
+                                : null,
+                            onTap: () {
+                              profile.chooseBackground(folder);
+                              Navigator.pop(sheet);
+                            },
+                          ),
+                      ],
+                    ),
+                  ),
                 );
               },
-              icon: Icon(
-                Icons.edit_outlined,
-                color: Theme.of(context).colorScheme.onSurface,
-              ),
+              icon: Icon(Icons.wallpaper_outlined),
+              color: Theme.of(context).colorScheme.onSurface,
             ),
           ],
         ),

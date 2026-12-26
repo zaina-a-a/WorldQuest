@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:world_quest/core/providers/profile_provider.dart';
 import 'package:world_quest/core/theme/app_colors.dart';
 import 'package:world_quest/core/theme/app_theme.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -9,13 +11,14 @@ class Stats extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
+    final profile = context.watch<ProfileProvider>();
 
     return Row(
       children: [
         Expanded(
           child: _statCard(
             context: context,
-            value: '7',
+            value: '${profile.questsDone}',
             label: 'Quests done',
             textTheme: textTheme,
           ),
@@ -26,7 +29,7 @@ class Stats extends StatelessWidget {
         Expanded(
           child: _statCard(
             context: context,
-            value: '120',
+            value: '${profile.points}',
             label: 'Total points',
             textTheme: textTheme,
           ),
@@ -36,8 +39,8 @@ class Stats extends StatelessWidget {
         Expanded(
           child: _statCard(
             context: context,
-            value: '3',
-            label: 'cards owend',
+            value: '${profile.cardsOwned}',
+            label: 'Cards owned',
             textTheme: textTheme,
           ),
         ),

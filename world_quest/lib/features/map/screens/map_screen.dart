@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:world_quest/core/theme/app_colors.dart';
+import 'package:provider/provider.dart';
 import 'package:world_quest/core/theme/app_theme.dart';
 import 'package:world_quest/core/widgets/button_nav_bar.dart';
 import 'package:world_quest/core/widgets/gradient_background.dart';
 import 'package:world_quest/features/map/data/map_quests.dart';
 import 'package:world_quest/features/map/widgets/campus_map.dart';
-import 'package:world_quest/features/quests/screens/quest_screen.dart';
+import 'package:world_quest/features/quests/data/quest_provider.dart';
+import 'package:world_quest/features/quests/data/quest_screen.dart';
 
 class MapScreen extends StatefulWidget {
   const MapScreen({super.key});
@@ -17,11 +18,22 @@ class MapScreen extends StatefulWidget {
 
 class _MapScreenState extends State<MapScreen> {
   bool showMap = true;
-  int selected = 0;
+  String? selectedId;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) context.read<QuestProvider>().load();
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
-    final quests = MapQuests.all;
+    final provider = context.watch<QuestProvider>();
+    final quests = [
+      for (final q in provider.quests) MapQuest.from(q, provider),
+    ];
 
     return Scaffold(
       body: GradientBackground(
@@ -37,16 +49,28 @@ class _MapScreenState extends State<MapScreen> {
                   style: _title(30),
                 ),
                 Text(
-                  showMap
-                      ? 'University of Jordan · ${quests.length} quests nearby'
-                      : 'University of Jordan · List view',
+                  'University of Jordan · ${quests.length} quests',
                   style: _style(12),
                 ),
                 Row(
                   spacing: AppTheme.space8,
                   children: [_toggle('Map', true), _toggle('List', false)],
                 ),
-                if (showMap) ..._mapView(quests) else ..._listView(quests),
+                if (provider.error != null) ...[
+                  Text(provider.error!, style: _style(12)),
+                  TextButton(
+                    onPressed: provider.load,
+                    child: const Text('Retry'),
+                  ),
+                ],
+                if (quests.isEmpty)
+                  provider.loading
+                      ? const Center(child: CircularProgressIndicator())
+                      : Text('No quests yet.', style: _style(13))
+                else if (showMap)
+                  ..._mapView(quests)
+                else
+                  for (final quest in quests) _listCard(quest),
               ],
             ),
           ),
@@ -56,35 +80,18 @@ class _MapScreenState extends State<MapScreen> {
     );
   }
 
-  // MAP / LIST TOGGLE
   Widget _toggle(String label, bool isMap) {
-    final active = showMap == isMap;
-    return GestureDetector(
-      onTap: () => setState(() => showMap = isMap),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 9),
-        decoration: BoxDecoration(
-          color: active
-              ? Theme.of(context).colorScheme.onSurface
-              : Theme.of(context).colorScheme.onSurface.withOpacity(0.5),
-          borderRadius: BorderRadius.circular(30),
-        ),
-        child: Text(
-          label,
-          style: GoogleFonts.lato(
-            fontSize: 13,
-            fontWeight: FontWeight.w700,
-            color: active
-                ? Theme.of(context).colorScheme.surface
-                : Theme.of(context).colorScheme.onSurface.withOpacity(0.5),
-          ),
-        ),
-      ),
+    return ChoiceChip(
+      label: Text(label),
+      selected: showMap == isMap,
+      showCheckmark: false,
+      onSelected: (_) => setState(() => showMap = isMap),
     );
   }
 
-  // MAP VIEW
   List<Widget> _mapView(List<MapQuest> quests) {
+    var selected = quests.indexWhere((q) => q.id == selectedId);
+    if (selected < 0) selected = 0;
     final quest = quests[selected];
 
     return [
@@ -95,7 +102,7 @@ class _MapScreenState extends State<MapScreen> {
           child: CampusMap(
             quests: quests,
             selected: selected,
-            onSelect: (i) => setState(() => selected = i),
+            onSelect: (i) => setState(() => selectedId = quests[i].id),
           ),
         ),
       ),
@@ -109,7 +116,6 @@ class _MapScreenState extends State<MapScreen> {
       ),
       Card(
         elevation: 4,
-        shadowColor: Theme.of(context).colorScheme.onSurface.withOpacity(0.15),
         margin: EdgeInsets.zero,
         child: Padding(
           padding: AppTheme.cardPadding,
@@ -117,20 +123,18 @@ class _MapScreenState extends State<MapScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             spacing: 7,
             children: [
-              Text(
-                'NEARBY · ${quest.distance.toUpperCase()} AWAY',
-                style: _style(10, true),
-              ),
+              Text('${quest.distance} AWAY', style: _style(10, true)),
               Text(quest.title, style: _title(26)),
               Text(
-                '${quest.place} · ${quest.difficulty} · ${quest.duration} · +${quest.points} pts',
+                '${quest.place} · ${quest.difficulty} · '
+                '${quest.duration} · +${quest.points} pts',
                 style: _style(12),
               ),
               SizedBox(
                 width: double.infinity,
                 height: 50,
                 child: ElevatedButton(
-                  onPressed: _openQuest,
+                  onPressed: () => _openQuest(quest.id),
                   child: const Text('View quest'),
                 ),
               ),
@@ -138,16 +142,7 @@ class _MapScreenState extends State<MapScreen> {
           ),
         ),
       ),
-      Text(
-        'Location is used only while you explore. Manage access',
-        style: _style(11),
-      ),
     ];
-  }
-
-  // LIST VIEW
-  List<Widget> _listView(List<MapQuest> quests) {
-    return [for (final quest in quests) _listCard(quest)];
   }
 
   Widget _listCard(MapQuest quest) {
@@ -159,11 +154,10 @@ class _MapScreenState extends State<MapScreen> {
 
     return Card(
       elevation: 3,
-      //      shadowColor: Theme.of(context).colorScheme.onSurface.withOpacity(0.15),
       margin: EdgeInsets.zero,
       clipBehavior: Clip.antiAlias,
       child: InkWell(
-        onTap: _openQuest,
+        onTap: () => _openQuest(quest.id),
         child: Padding(
           padding: AppTheme.cardPadding,
           child: Column(
@@ -187,7 +181,8 @@ class _MapScreenState extends State<MapScreen> {
                 children: [
                   Expanded(
                     child: Text(
-                      '${quest.difficulty} · ${quest.duration} · ${quest.place} · ${quest.distance}',
+                      '${quest.difficulty} · ${quest.duration} · '
+                      '${quest.place} · ${quest.distance}',
                       style: _style(12),
                     ),
                   ),
@@ -201,25 +196,21 @@ class _MapScreenState extends State<MapScreen> {
     );
   }
 
-  void _openQuest() {
+  void _openQuest(String id) {
     Navigator.push(
       context,
-      MaterialPageRoute(builder: (_) => const QuestScreen()),
+      MaterialPageRoute(builder: (_) => QuestScreen(questId: id)),
     );
   }
 
-  TextStyle _title(double size) {
-    return GoogleFonts.cormorantGaramond(
-      fontSize: size,
-      fontWeight: FontWeight.w600,
-      fontStyle: FontStyle.italic,
-    );
-  }
+  TextStyle _title(double size) => GoogleFonts.cormorantGaramond(
+    fontSize: size,
+    fontWeight: FontWeight.w600,
+    fontStyle: FontStyle.italic,
+  );
 
-  TextStyle _style(double size, [bool bold = false]) {
-    return GoogleFonts.lato(
-      fontSize: size,
-      fontWeight: bold ? FontWeight.w700 : FontWeight.w400,
-    );
-  }
+  TextStyle _style(double size, [bool bold = false]) => GoogleFonts.lato(
+    fontSize: size,
+    fontWeight: bold ? FontWeight.w700 : FontWeight.w400,
+  );
 }

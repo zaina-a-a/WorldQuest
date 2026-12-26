@@ -49,9 +49,6 @@ class _InterestsState extends State<Interests> {
               }
             });
           },
-          //backgroundColor: Theme.of(context).colorScheme.surface,
-          //selectedColor: Theme.of(context).colorScheme.primary,
-          //checkmarkColor: Theme.of(context).colorScheme.onPrimary,
           side: BorderSide(
             color: isSelected
                 ? Theme.of(context).colorScheme.surfaceVariant

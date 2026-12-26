@@ -258,7 +258,7 @@ class QuestClueCard extends StatefulWidget {
   final String question;
   final List<String> options;
   final String hint;
-  final VoidCallback? onSubmit;
+  final ValueChanged<int>? onSubmit;
 
   const QuestClueCard({
     super.key,
@@ -475,7 +475,7 @@ class _QuestClueCardState extends State<QuestClueCard> {
               child: ElevatedButton(
                 onPressed: selectedIndex == null
                     ? null
-                    : widget.onSubmit ?? () {},
+                    : () => widget.onSubmit?.call(selectedIndex!),
                 style: ElevatedButton.styleFrom(
                   elevation: 0,
                   backgroundColor: Theme.of(context).colorScheme.primary,

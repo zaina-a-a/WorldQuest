@@ -1,74 +1,34 @@
+import 'package:world_quest/features/quests/data/quest_provider.dart';
+import 'package:world_quest/features/quests/data/quest.dart';
+
 enum QuestStatus { available, outOfRange, completed }
 
+/// What the map and list need to show one Firestore quest.
 class MapQuest {
-  final String category;
-  final String title;
-  final String description;
-  final String difficulty;
-  final String duration;
-  final String place;
+  final Quest quest;
   final String distance;
-  final int points;
   final QuestStatus status;
-  final double lat;
-  final double lng;
-  const MapQuest({
-    required this.category,
-    required this.title,
-    required this.description,
-    required this.difficulty,
-    required this.duration,
-    required this.place,
-    required this.distance,
-    required this.points,
-    required this.status,
-    required this.lat,
-    required this.lng,
-  });
-}
 
-class MapQuests {
-  static const all = [
-    MapQuest(
-      category: 'General',
-      title: 'Campus Compass',
-      description: 'Your first clue is hiding in plain sight.',
-      difficulty: 'Easy',
-      duration: '8 min',
-      place: 'Library',
-      distance: '30 m',
-      points: 10,
-      status: QuestStatus.available,
-      lat: 32.0145,
-      lng: 35.8715, // Campus Compass
-      // Green Spotter
-      // The Campus Trail
-    ),
-    MapQuest(
-      category: 'Interest · Nature',
-      title: 'Green Spotter',
-      description: 'Notice the little things making campus greener.',
-      difficulty: 'Medium',
-      duration: '15 min',
-      place: 'Garden',
-      distance: '60 m',
-      points: 25,
-      status: QuestStatus.available,
-      lat: 32.0138,
-      lng: 35.8700,
-    ),
-    MapQuest(
-      category: 'General',
-      title: 'The Campus Trail',
-      description: 'Three clues connect three campus corners.',
-      difficulty: 'Hard',
-      duration: '35 min',
-      place: 'Clock Tower',
-      distance: '420 m',
-      points: 50,
-      status: QuestStatus.outOfRange,
-      lat: 32.0150,
-      lng: 35.8735,
-    ),
-  ];
+  MapQuest.from(Quest q, QuestProvider provider)
+    : quest = q,
+      distance = provider.distanceTo(q) == null
+          ? '...'
+          : '${provider.distanceTo(q)!.round()} m',
+      status = provider.isDone(q)
+          ? QuestStatus.completed
+          : provider.canStart(q)
+          ? QuestStatus.available
+          : QuestStatus.outOfRange;
+
+  String get id => quest.id;
+  String get title => quest.title;
+  String get description => quest.description;
+  String get category =>
+      quest.category == 'it' ? 'IT' : quest.category.replaceAll('_', ' ');
+  String get difficulty => quest.difficulty;
+  String get duration => '${quest.seconds ~/ 60} min';
+  String get place => quest.place;
+  int get points => quest.points;
+  double get lat => quest.location.latitude;
+  double get lng => quest.location.longitude;
 }

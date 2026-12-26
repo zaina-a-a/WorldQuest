@@ -4,6 +4,7 @@ import 'package:world_quest/on_boarding/screens/set_up.dart';
 import 'package:world_quest/on_boarding/screens/sign_up.dart';
 import 'package:world_quest/features/profile/screens/profile_screen.dart';
 import 'package:world_quest/core/widgets/gradient_background.dart';
+import 'package:flutter/foundation.dart';
 
 // EMAIL INPUT
 Widget inputUserEmail() {
@@ -33,8 +34,15 @@ Widget inputPass() {
 }
 
 // CONTROLLERS
-final TextEditingController emailCon = TextEditingController();
-final TextEditingController passWordCon = TextEditingController();
+//final TextEditingController emailCon = TextEditingController();
+//final TextEditingController passWordCon = TextEditingController();
+// CONTROLLERS (test values are filled in only in debug builds)
+final TextEditingController emailCon = TextEditingController(
+  text: kDebugMode ? 'testone@gmail.com' : '',
+);
+final TextEditingController passWordCon = TextEditingController(
+  text: kDebugMode ? 'testone12345678@' : '',
+);
 
 class SignIn extends StatelessWidget {
   const SignIn({super.key});

@@ -116,8 +116,8 @@ class AppPalette extends ThemeExtension<AppPalette> {
   );
 
   /// Soft sky blue, misty blue-grey and cool white.
-  static const AppPalette graphic = AppPalette(
-    id: 'graphic',
+  static const AppPalette sky = AppPalette(
+    id: 'sky',
     name: 'Sky',
     brightness: Brightness.light,
 
@@ -140,7 +140,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
   );
 
   /// Order here = order in the picker.
-  static const List<AppPalette> all = [rose, botanical, celestial, graphic];
+  static const List<AppPalette> all = [rose, botanical, celestial, sky];
 
   static AppPalette byId(String? id) =>
       all.firstWhere((p) => p.id == id, orElse: () => rose);

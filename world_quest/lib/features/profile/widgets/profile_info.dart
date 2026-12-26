@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:world_quest/core/data/user_data.dart';
+import 'package:world_quest/core/providers/profile_provider.dart';
 import 'package:world_quest/core/theme/app_palette.dart';
 
 import '../../../../core/theme/app_theme.dart';
@@ -10,15 +12,15 @@ class ProfileInfo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
-
+    final profile = context.watch<ProfileProvider>();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         // Handwritten Name (Caveat)
+        // inside build
+
         Text(
-          UserData.profileName.isNotEmpty
-              ? UserData.profileName
-              : UserData.userName,
+          profile.name,
           style: AppTheme.handwrittenAccent(context.palette)
               .copyWith(fontSize: 40),
         ),
@@ -68,7 +70,7 @@ class ProfileInfo extends StatelessWidget {
                 //  border: Border.all(color: AppColors.rosewater, width: 0.5),
               ),
               child: Text(
-                "1280",
+                '${profile.points}',
                 style: textTheme.labelLarge?.copyWith(
                   color: Theme.of(context).colorScheme.onSurface,
                 ),
