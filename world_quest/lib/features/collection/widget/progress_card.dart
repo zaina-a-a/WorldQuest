@@ -58,7 +58,8 @@ class ProgressCard extends StatelessWidget {
               subtitle!,
               style: GoogleFonts.lato(
                 fontSize: 12,
-                color: Theme.of(context).colorScheme.onPrimary.withOpacity(0.6),
+                color: Theme.of(context).colorScheme.onPrimary
+                    .withValues(alpha: 0.6),
               ),
             ),
           ],
@@ -67,7 +68,8 @@ class ProgressCard extends StatelessWidget {
             progressLabel,
             style: GoogleFonts.lato(
               fontSize: 11,
-              color: Theme.of(context).colorScheme.onPrimary.withOpacity(0.6),
+              color: Theme.of(context).colorScheme.onPrimary
+                  .withValues(alpha: 0.6),
             ),
           ),
           const SizedBox(height: AppTheme.space8),
@@ -77,7 +79,7 @@ class ProgressCard extends StatelessWidget {
             borderRadius: BorderRadius.circular(AppTheme.radiusSmall),
             color: Theme.of(context).colorScheme.onPrimary,
             backgroundColor: Theme.of(context).colorScheme.onPrimary
-                .withOpacity(0.3),
+                .withValues(alpha: 0.3),
           ),
         ],
       ),

@@ -23,7 +23,8 @@ class TitleCard extends StatelessWidget {
     return Card(
       color: _color(context),
       elevation: 4,
-      shadowColor: Theme.of(context).colorScheme.primary.withOpacity(0.15),
+      shadowColor: Theme.of(context).colorScheme.primary
+          .withValues(alpha: 0.15),
       child: _titleCard(context),
     );
   }
@@ -45,7 +46,7 @@ class TitleCard extends StatelessWidget {
                 equipped ? Icons.auto_awesome_outlined : Icons.spa_outlined,
                 size: 18,
                 color: Theme.of(context).colorScheme.onSurface
-                    .withOpacity(equipped ? 1 : 0.4),
+                    .withValues(alpha: equipped ? 1 : 0.4),
               ),
               const SizedBox(width: AppTheme.space8),
               Expanded(

@@ -7,7 +7,7 @@ import 'package:world_quest/core/widgets/gradient_background.dart';
 import 'package:world_quest/features/map/data/map_quests.dart';
 import 'package:world_quest/features/map/widgets/campus_map.dart';
 import 'package:world_quest/features/quests/data/quest_provider.dart';
-import 'package:world_quest/features/quests/data/quest_screen.dart';
+import 'package:world_quest/features/quests/screens/quest_screen.dart';
 
 class MapScreen extends StatefulWidget {
   const MapScreen({super.key});

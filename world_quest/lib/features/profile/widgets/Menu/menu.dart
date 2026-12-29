@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:world_quest/core/data/user_data.dart';
 import 'package:world_quest/core/providers/profile_provider.dart';
-import 'package:world_quest/core/theme/theme_controller.dart';
 import 'package:world_quest/core/theme/theme_picker.dart';
 import 'package:world_quest/main.dart';
 import 'package:world_quest/on_boarding/screens/set_up.dart';
@@ -13,7 +12,6 @@ import 'package:world_quest/features/profile/widgets/Menu/widgets/on_display.dar
 
 import '../../../../../core/theme/app_theme.dart';
 import '../Menu/widgets/Stats.dart';
-import '../../../../../core/theme/app_colors.dart';
 
 class Menu extends StatelessWidget {
   const Menu({super.key});

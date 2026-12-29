@@ -60,7 +60,7 @@ class QuestCard extends StatelessWidget {
                 fit: BoxFit.cover,
                 errorBuilder: (context, error, stackTrace) {
                   debugPrint('ASSET ERROR: $error');
-                  return Container(
+                  return SizedBox(
                     width: double.infinity,
                     height: 240,
                     //color: Theme.of(context).colorScheme.surface,

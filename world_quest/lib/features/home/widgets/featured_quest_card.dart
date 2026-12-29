@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:world_quest/core/theme/app_theme.dart';
-import 'package:world_quest/features/quests/data/quest_screen.dart';
+import 'package:world_quest/features/quests/screens/quest_screen.dart';
 
 class FeaturedQuestCard extends StatelessWidget {
   const FeaturedQuestCard({super.key});

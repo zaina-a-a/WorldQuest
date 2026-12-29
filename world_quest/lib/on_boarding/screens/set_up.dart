@@ -2,11 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:world_quest/core/providers/profile_provider.dart';
-import 'package:world_quest/core/theme/app_colors.dart';
 import 'package:world_quest/core/theme/app_palette.dart';
 import 'package:world_quest/core/theme/app_theme.dart';
 import 'package:world_quest/core/data/user_data.dart';
-import 'package:world_quest/core/theme/theme_controller.dart';
 import 'package:world_quest/core/theme/theme_picker.dart';
 import 'package:world_quest/core/widgets/button_nav_bar.dart';
 import 'package:world_quest/core/widgets/gradient_background.dart';
@@ -14,7 +12,6 @@ import 'package:world_quest/features/profile/screens/profile_screen.dart';
 import 'package:world_quest/features/profile/widgets/Menu/widgets/Lister.dart';
 import 'package:world_quest/features/profile/widgets/profile_avatar.dart';
 import 'package:world_quest/main.dart';
-import 'package:world_quest/on_boarding/screens/sign_up.dart';
 import 'package:world_quest/on_boarding/widgets/Intrests.dart';
 
 // USERNAME INPUT

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:world_quest/core/theme/app_colors.dart';
 import 'package:world_quest/core/theme/app_theme.dart';
 import 'package:google_fonts/google_fonts.dart';
 

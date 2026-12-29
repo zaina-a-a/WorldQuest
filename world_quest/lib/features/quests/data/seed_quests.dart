@@ -1,6 +1,8 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
 Future<void> seedQuests() async {
+  print('UID: ${FirebaseAuth.instance.currentUser?.uid}');
   final quests = FirebaseFirestore.instance.collection('quests');
   const spot = GeoPoint(32.0138, 35.8728); // replace with real spots
 

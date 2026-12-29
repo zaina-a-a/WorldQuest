@@ -43,7 +43,12 @@ class QuestProvider extends ChangeNotifier {
           q.location.longitude,
         );
 
+  // Set to false to test the real distance check.
+  static const _skipLocationCheck = true;
+
   bool canStart(Quest q) {
+    if (kDebugMode && _skipLocationCheck) return true;
+
     final p = position;
     return p != null &&
         (kReleaseMode ? !p.isMocked : true) &&
@@ -60,7 +65,11 @@ class QuestProvider extends ChangeNotifier {
       if (uid == null) throw 'Please sign in to play quests.';
       final quests = await _db.collection('quests').get();
       final done = await _db.collection('users/$uid/completedQuests').get();
-      _quests = quests.docs.map((d) => Quest(d.id, d.data())).toList();
+      final mine = await _db.collection('users/$uid/quests').get();
+      _quests = [
+        ...quests.docs,
+        ...mine.docs,
+      ].map((d) => Quest(d.id, d.data())).toList();
       _done = done.docs.map((d) => d.id).toSet();
       await _watchLocation();
     } catch (e) {

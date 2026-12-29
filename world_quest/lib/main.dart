@@ -5,7 +5,6 @@ import 'package:world_quest/core/theme/theme_controller.dart';
 import 'package:world_quest/core/providers/profile_provider.dart';
 
 import 'package:world_quest/on_boarding/screens/welcome.dart';
-import 'package:provider/provider.dart';
 import 'package:world_quest/features/quests/data/quest_provider.dart';
 
 //import 'package:firebase_core/firebase_core.dart';

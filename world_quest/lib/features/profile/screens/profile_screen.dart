@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:world_quest/core/theme/app_theme.dart';
 import 'package:world_quest/features/profile/widgets/profile_background.dart';
 
 import '../../../core/widgets/button_nav_bar.dart';

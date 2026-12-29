@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:world_quest/core/theme/app_colors.dart';
 import 'package:world_quest/core/theme/app_theme.dart';
 import 'package:world_quest/core/widgets/button_nav_bar.dart';
 import 'package:world_quest/core/widgets/gradient_background.dart';
+import 'package:world_quest/features/quests/data/live_quest_list.dart';
 
 import '../widgets/featured_quest_card.dart';
 import '../widgets/home_header.dart';
-import '../widgets/quest_feed.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -61,7 +60,7 @@ class HomeScreen extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: 20),
-                  const QuestFeed(),
+                  const LiveQuestList(),
                 ],
               ),
             ),

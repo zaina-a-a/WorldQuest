@@ -51,7 +51,7 @@ class _InterestsState extends State<Interests> {
           },
           side: BorderSide(
             color: isSelected
-                ? Theme.of(context).colorScheme.surfaceVariant
+                ? Theme.of(context).colorScheme.surfaceContainerHighest
                 : Theme.of(context).colorScheme.outline,
           ),
           labelStyle: TextStyle(

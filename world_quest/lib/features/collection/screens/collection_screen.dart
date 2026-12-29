@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:world_quest/core/theme/app_colors.dart';
 import 'package:world_quest/core/theme/app_theme.dart';
 import 'package:world_quest/core/widgets/button_nav_bar.dart';
 import 'package:world_quest/core/widgets/gradient_background.dart';

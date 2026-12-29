@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:world_quest/features/quests/data/quest_clue.dart';
+import 'package:world_quest/features/quests/data/quest_generator.dart';
 import 'package:world_quest/features/quests/data/quest_provider.dart';
 import 'package:world_quest/features/quests/data/seed_quests.dart';
 
@@ -18,6 +19,23 @@ class QuestScreen extends StatefulWidget {
 
 class _QuestScreenState extends State<QuestScreen> {
   final _handle = TextEditingController();
+  bool _generating = false;
+
+  Future<void> _generate() async {
+    setState(() => _generating = true);
+    var message = 'New AI quest saved!';
+    try {
+      await generateQuest(['algorithms', 'AI']);
+      if (mounted) await context.read<QuestProvider>().load();
+    } catch (e) {
+      debugPrint('AI ERROR: $e');
+      message = 'Failed: $e';
+    }
+    if (!mounted) return;
+    setState(() => _generating = false);
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(message)));
+  }
 
   @override
   void initState() {
@@ -63,7 +81,35 @@ class _QuestScreenState extends State<QuestScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('The adventure'),
-        actions: [IconButton(icon: const Icon(Icons.upload), onPressed: _seed)],
+        actions: [
+          IconButton(
+            icon: _generating
+                ? const SizedBox(
+                    width: 20,
+                    height: 20,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                : const Icon(Icons.auto_awesome),
+            onPressed: _generating ? null : _generate,
+          ),
+          IconButton(
+            icon: const Icon(Icons.upload),
+            onPressed: () async {
+              try {
+                await seedQuests();
+                if (!context.mounted) return;
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Quests uploaded')),
+                );
+                context.read<QuestProvider>().load();
+              } catch (e) {
+                if (!context.mounted) return;
+                ScaffoldMessenger.of(context)
+                    .showSnackBar(SnackBar(content: Text('Upload failed: $e')));
+              }
+            },
+          ),
+        ],
       ),
       body: GradientBackground(
         child: ListView(

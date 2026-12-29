@@ -187,7 +187,7 @@ class QuestProgressChecklist extends StatelessWidget {
               shape: BoxShape.circle,
               color: completed
                   ? Theme.of(context).colorScheme.secondary
-                  : Theme.of(context).colorScheme.surfaceVariant,
+                  : Theme.of(context).colorScheme.surfaceContainerHighest,
               border: Border.all(
                 color: Theme.of(context).colorScheme.primary
                     .withValues(alpha: 0.2),
@@ -282,7 +282,7 @@ class _QuestClueCardState extends State<QuestClueCard> {
   Widget build(BuildContext context) {
     return Card(
       elevation: 3,
-      shadowColor: Theme.of(context).colorScheme.surfaceVariant,
+      shadowColor: Theme.of(context).colorScheme.surfaceContainerHighest,
 
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(AppTheme.radiusLarge),
